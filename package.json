@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "tsx scripts/migrate.ts",
-    "admin:create": "tsx scripts/create-admin.ts"
+    "admin:create": "tsx scripts/create-admin.ts",
+    "coaches:list": "tsx scripts/list-coach-signups.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.12",

@@ -127,4 +127,29 @@ alter table admin_users enable row level security;
 alter table admin_sessions enable row level security;
 `,
   },
+  {
+    id: "002_coach_signups",
+    sql: `
+create table if not exists coach_signups (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  status text not null default 'new'
+    check (status in ('new','contacted','onboarded','declined')),
+  name text not null,
+  email text not null,
+  program text not null,
+  role text not null,
+  division text,
+  phone text,
+  time_sink text,
+  source text not null default 'coaches_page',
+  attribution jsonb,
+  ip_hash text,
+  user_agent text
+);
+create index if not exists coach_signups_created_at_idx on coach_signups (created_at desc);
+create index if not exists coach_signups_email_idx on coach_signups (email);
+alter table coach_signups enable row level security;
+`,
+  },
 ];

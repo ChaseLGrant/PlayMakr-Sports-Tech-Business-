@@ -174,7 +174,20 @@ scripts/                 migrate + create-admin CLIs
 tests/                   Vitest suites
 ```
 
-## 8. Truthfulness guardrails (built in)
+## 8. Baseball coaches page (`/coaches`)
+
+A standalone, noindexed "claim a free spot" page for college baseball coaches (PlayMakr AI assistant,
+in development). It is not linked from the main nav; `/coach` redirects to it.
+
+- Form posts to `POST /api/coach-signups` (zod validation in `lib/coach-signup.ts`, honeypot
+  `website_url`, minimum fill time, 5 signups per network per hour).
+- Signups are stored in the `coach_signups` table (migration `002_coach_signups`).
+- Read them at `/admin/coaches`, or from a terminal:
+  `DATABASE_URL="postgresql://…" npm run coaches:list` (add `-- --csv` for CSV).
+- Owner alert email uses the same Resend channel as leads (off until `RESEND_API_KEY` + `EMAIL_FROM`
+  are set). Recipient: `COACH_NOTIFICATION_EMAIL`, falling back to `LEAD_NOTIFICATION_EMAIL`.
+
+## 9. Truthfulness guardrails (built in)
 
 - No testimonials, client logos, case studies, statistics, countdown timers, or fake scarcity.
 - Example interfaces are labeled "Concept example · sample data".

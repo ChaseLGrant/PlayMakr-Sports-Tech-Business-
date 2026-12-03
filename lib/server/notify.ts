@@ -1,6 +1,8 @@
 import { brand, calendarUrl, siteUrl } from "../brand";
 import { labelFor, organizationTypes, revenueOptions } from "../options";
 import { formatCurrency } from "../calculator";
+import { coachDivisions, coachLabel, coachRoles } from "../coach-signup";
+import type { CoachSignupSummary } from "./coach-signups";
 
 /**
  * Notification channels. Each is OFF until its environment variables are set,
@@ -119,5 +121,37 @@ export async function notifyNewLead(lead: LeadSummary): Promise<void> {
   }
   if (tasks.length === 0) {
     console.info(`[notify] New lead ${lead.id} saved. No notification channels configured.`);
+  }
+}
+
+/**
+ * Owner alert for a new /coaches signup. Uses the same email channel as lead
+ * alerts (off until RESEND_API_KEY + EMAIL_FROM are set). Recipient:
+ * COACH_NOTIFICATION_EMAIL, falling back to LEAD_NOTIFICATION_EMAIL.
+ */
+export async function notifyCoachSignup(s: CoachSignupSummary): Promise<void> {
+  const to = process.env.COACH_NOTIFICATION_EMAIL || process.env.LEAD_NOTIFICATION_EMAIL;
+  if (!to || !emailConfigured()) {
+    console.info(`[notify] New coach signup ${s.id} saved. No notification channel configured.`);
+    return;
+  }
+  const lines = [
+    `${s.name} (${coachLabel(coachRoles, s.role)})`,
+    `Program: ${s.program}${s.division ? ` · ${coachLabel(coachDivisions, s.division)}` : ""}`,
+    `Email: ${s.email}`,
+    s.phone ? `Phone: ${s.phone}` : null,
+    s.timeSink ? `Biggest time sink: ${s.timeSink}` : null,
+  ].filter(Boolean) as string[];
+  const adminUrl = `${siteUrl}/admin/coaches`;
+  try {
+    await sendEmail({
+      to,
+      subject: `New coach signup: ${s.name}, ${s.program}`,
+      replyTo: s.email,
+      text: `${lines.join("\n")}\n\nAll signups: ${adminUrl}`,
+      html: `<p>${lines.map(esc).join("<br>")}</p><p><a href="${adminUrl}">All coach signups</a></p>`,
+    });
+  } catch (err) {
+    console.error("[notify] coach signup alert failed", err);
   }
 }
