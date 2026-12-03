@@ -2,6 +2,7 @@ import { after, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { submitCoachSignup } from "@/lib/server/coach-signups";
 import { notifyCoachSignup } from "@/lib/server/notify";
+import { forwardCoachSignupToGoogleForm } from "@/lib/server/google-form";
 import { clientIp } from "@/lib/server/security";
 
 export async function POST(request: Request) {
@@ -24,7 +25,11 @@ export async function POST(request: Request) {
       );
     }
     const signup = result.signup;
-    if (signup) after(() => notifyCoachSignup(signup));
+    if (signup) {
+      // Runs after the response is sent; neither can fail the signup.
+      after(() => forwardCoachSignupToGoogleForm(signup));
+      after(() => notifyCoachSignup(signup));
+    }
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[coach-signups] failed to save signup", err);

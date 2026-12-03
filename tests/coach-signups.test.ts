@@ -65,3 +65,19 @@ describe("submitCoachSignup", () => {
     if (!r.ok) expect(r.status).toBe(429);
   });
 });
+
+describe("coachFormBody", () => {
+  it("maps a signup onto the Google Form entries", async () => {
+    const { coachFormBody, COACH_GOOGLE_FORM: f } = await import("@/lib/server/google-form");
+    const base = { id: "x", name: "Pat", email: "p@x.edu", program: "State", phone: null, timeSink: null };
+    const a = coachFormBody({ ...base, role: "director_of_ops", division: "ncaa_d2" });
+    expect(a.get(f.entries.role)).toBe("Director of operations");
+    expect(a.get(f.entries.division)).toBe("NCAA D2");
+    expect(a.has(f.entries.phone)).toBe(false);
+    const b = coachFormBody({ ...base, role: "other", division: "other" });
+    expect(b.get(f.entries.role)).toBe("__other_option__");
+    expect(b.get(`${f.entries.role}.other_option_response`)).toBe("Other");
+    const c = coachFormBody({ ...base, role: "head_coach", division: null });
+    expect(c.has(f.entries.division)).toBe(false);
+  });
+});
