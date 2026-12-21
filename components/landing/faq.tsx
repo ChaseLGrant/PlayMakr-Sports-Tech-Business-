@@ -8,7 +8,7 @@ export const faqs = [
   },
   {
     q: "What types of sports organizations do you work with?",
-    a: "Only sports. We work with leagues and associations, camps, clinics and private training companies, universities and college athletic departments, facilities and multi-sport complexes, clubs and academies, tournament and showcase operators, and other sports businesses that serve athletes and families. If it is sports and it has revenue to grow, it is a fit.",
+    a: "Only sports. We focus on four core groups: facilities and multi-sport complexes, club and travel teams, college athletic departments, and high school athletic programs. We also work with leagues and associations, camps, clinics and private training companies, tournament and showcase operators, and other sports businesses that serve athletes and families. If it is sports and it has revenue to grow, it is a fit.",
   },
   {
     q: "What does it cost?",

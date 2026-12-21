@@ -21,7 +21,7 @@ const benefits = [
 ];
 
 const criteria = [
-  "A sports business: league, camp, clinic, club, facility, university program or similar",
+  "A sports organization: facility, club or travel team, college or high school athletic program, league, camp or similar",
   "Existing customers, members or athletes",
   "Real operational or technology inefficiencies",
   "Frustrated with clunky or outdated software",

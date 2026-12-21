@@ -5,16 +5,17 @@ type Option<V extends string = string> = { value: V; label: string };
 const opts = <const T extends readonly Option[]>(o: T) => o;
 
 export const organizationTypes = opts([
-  { value: "youth_club", label: "Youth sports club or organization" },
-  { value: "multi_facility", label: "Multi-location sports facility" },
   { value: "single_facility", label: "Single-location sports facility" },
+  { value: "multi_facility", label: "Multi-location sports facility" },
+  { value: "youth_club", label: "Club or travel team" },
+  { value: "university", label: "University or college athletics" },
+  { value: "high-school", label: "High school athletics" },
   { value: "academy", label: "Sports academy" },
   { value: "tournament", label: "Tournament or showcase operator" },
   { value: "training", label: "Sports training company" },
   { value: "club_sports", label: "Club sports organization" },
   { value: "league", label: "League or association" },
   { value: "camp_clinic", label: "Camp or clinic" },
-  { value: "university", label: "University or college athletics" },
   { value: "other", label: "Other sports business" },
 ] as const);
 

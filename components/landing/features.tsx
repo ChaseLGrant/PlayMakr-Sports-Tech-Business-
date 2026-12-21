@@ -22,7 +22,7 @@ export function Features() {
         tone="light"
         eyebrow="Custom fixes, built for sports"
         title="Every Gap Your Old Software Leaves, Fixed."
-        lede="We don't sell you another platform. We build the exact pieces you're missing, for universities, leagues, travel teams, camps and clinics. Pick one fix or all of them."
+        lede="We don't sell you another platform. We build the exact pieces you're missing, for facilities, club and travel teams, college athletics and high school athletics, plus leagues, camps and clinics. Pick one fix or all of them."
       />
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((x) => (

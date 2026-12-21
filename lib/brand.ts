@@ -7,7 +7,7 @@ export const brand = {
   legalName: "PlayMakr Technologies (placeholder legal entity)",
   tagline: "We Build Your Custom System. Try It Free for 30 Days.",
   description:
-    "PlayMakr builds custom revenue and automation systems for sports businesses: leagues, camps, clinics, universities, facilities, clubs and tournaments.",
+    "PlayMakr builds custom revenue and automation systems for sports organizations: facilities and complexes, club and travel teams, college athletics and high school athletics, plus leagues, camps, clinics and tournaments.",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
   programName: "The Founding 100",
   foundingCap: 100,

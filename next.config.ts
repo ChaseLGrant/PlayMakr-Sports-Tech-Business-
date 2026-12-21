@@ -12,7 +12,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
   async redirects() {
-    return [{ source: "/coach", destination: "/coaches", permanent: true }];
+    return [
+      { source: "/coach", destination: "/coaches", permanent: true },
+      { source: "/for/college", destination: "/for/universities", permanent: true },
+      { source: "/for/college-athletics", destination: "/for/universities", permanent: true },
+      { source: "/for/travel-teams", destination: "/for/clubs", permanent: true },
+      { source: "/for/club-and-travel-teams", destination: "/for/clubs", permanent: true },
+      { source: "/for/highschool", destination: "/for/high-school", permanent: true },
+    ];
   },
   async headers() {
     return [

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { Logo } from "./logo";
-import { audiences } from "@/lib/audiences";
+import { coreAudiences, secondaryAudiences } from "@/lib/audiences";
 
 export function Footer() {
   return (
@@ -10,7 +10,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            Custom technology, automation and integrations for leagues, camps, clinics, universities and sports businesses.
+            Custom fixes that plug the leaks in the systems you already use, for facilities and complexes, club and travel teams, college athletics and high school athletics.
           </p>
           <a href={`mailto:${brand.contactEmail}`} className="mt-4 inline-block text-sm text-slate-300 hover:text-white">
             {brand.contactEmail}
@@ -19,7 +19,13 @@ export function Footer() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Who we serve</p>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {audiences.map((a) => (
+            {coreAudiences.map((a) => (
+              <li key={a.slug}><Link className="text-slate-300 hover:text-white" href={`/for/${a.slug}`}>{a.nav}</Link></li>
+            ))}
+          </ul>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">Also serving</p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {secondaryAudiences.map((a) => (
               <li key={a.slug}><Link className="hover:text-white" href={`/for/${a.slug}`}>{a.nav}</Link></li>
             ))}
           </ul>

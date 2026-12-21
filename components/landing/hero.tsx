@@ -11,7 +11,7 @@ export const heroVariants = {
         <span className="text-gradient">Try It Free for 30 Days.</span>
       </>
     ),
-    sub: "Stop fighting clunky, outdated software. We build custom fixes for the gaps and holes in how your university program, league, travel team, camp or clinic runs. Use it free for a full month. No risk, no contract.",
+    sub: "Stop fighting clunky, outdated software. We build custom fixes for the gaps and holes in how your facility, club or travel team, college athletic department or high school athletic program runs. Use it free for a full month. No risk, no contract.",
   },
   B: {
     headline: (
@@ -20,7 +20,7 @@ export const heroVariants = {
         <span className="text-gradient">Try Something Built for You, Free.</span>
       </>
     ),
-    sub: "Custom systems that patch the holes your current tools leave: registration, payments, scheduling, communication and reporting. Built around how you actually run. First month free.",
+    sub: "Custom systems for facilities, club and travel teams, college athletics and high school athletics that patch the holes your current tools leave: registration, payments, scheduling, communication and reporting. Built around how you actually run. First month free.",
   },
 } as const;
 
