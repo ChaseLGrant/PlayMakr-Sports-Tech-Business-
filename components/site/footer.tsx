@@ -1,59 +1,70 @@
 import Link from "next/link";
 import { brand } from "@/lib/brand";
+import { Mark } from "./logo";
 import { Logo } from "./logo";
 import { coreAudiences, secondaryAudiences } from "@/lib/audiences";
 
+const col = "label text-ash-400";
+const link = "link-draw text-ash-200 transition-colors hover:text-bone";
+
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] bg-ink-950 text-slate-400">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            <span className="font-semibold text-slate-200">Transform and scale your sports business.</span> Custom fixes that plug the leaks in the systems you already use, for facilities and complexes, club and travel teams, college athletics and high school athletics.
-          </p>
-          <a href={`mailto:${brand.contactEmail}`} className="mt-4 inline-block text-sm text-slate-300 hover:text-white">
-            {brand.contactEmail}
-          </a>
+    <footer className="relative overflow-hidden border-t border-bone/10 bg-ink text-ash-300">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-12 py-16 sm:py-20 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Logo />
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ash-300">
+              <span className="font-semibold text-bone">Transform and scale your sports business.</span> Custom fixes that plug the leaks in the systems you already use, for facilities and complexes, club and travel teams, college athletics and high school athletics.
+            </p>
+            <a href={`mailto:${brand.contactEmail}`} className={`mt-6 inline-block text-sm ${link}`}>
+              {brand.contactEmail}
+            </a>
+          </div>
+          <div className="md:col-span-3">
+            <p className={col}>Who we serve</p>
+            <ul className="mt-5 space-y-3 text-sm">
+              {coreAudiences.map((a) => (
+                <li key={a.slug}><Link className={link} href={`/for/${a.slug}`}>{a.nav}</Link></li>
+              ))}
+            </ul>
+            <p className={`${col} mt-8`}>Also serving</p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {secondaryAudiences.map((a) => (
+                <li key={a.slug}><Link className={link} href={`/for/${a.slug}`}>{a.nav}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div className="md:col-span-2">
+            <p className={col}>Explore</p>
+            <ul className="mt-5 space-y-3 text-sm">
+              <li><Link className={link} href="/#choose">Choose Your Business</Link></li>
+              <li><Link className={link} href="/#calculator">Cost of Waiting Calculator</Link></li>
+              <li><Link className={link} href="/#how-it-works">How It Works</Link></li>
+              <li><Link className={link} href="/#founding-100">The Founding 100</Link></li>
+              <li><Link className={link} href="/apply">Claim Your Free Report</Link></li>
+            </ul>
+          </div>
+          <div className="md:col-span-2">
+            <p className={col}>Legal</p>
+            <ul className="mt-5 space-y-3 text-sm">
+              <li><Link className={link} href="/privacy">Privacy Policy</Link></li>
+              <li><Link className={link} href="/terms">Terms</Link></li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Who we serve</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {coreAudiences.map((a) => (
-              <li key={a.slug}><Link className="text-slate-300 hover:text-white" href={`/for/${a.slug}`}>{a.nav}</Link></li>
-            ))}
-          </ul>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">Also serving</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {secondaryAudiences.map((a) => (
-              <li key={a.slug}><Link className="hover:text-white" href={`/for/${a.slug}`}>{a.nav}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link className="hover:text-white" href="/#choose">Choose Your Business</Link></li>
-            <li><Link className="hover:text-white" href="/#calculator">Cost of Waiting Calculator</Link></li>
-            <li><Link className="hover:text-white" href="/#how-it-works">How It Works</Link></li>
-            <li><Link className="hover:text-white" href="/#founding-100">The Founding 100</Link></li>
-            <li><Link className="hover:text-white" href="/apply">Claim Your Free Report</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Legal</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link className="hover:text-white" href="/privacy">Privacy Policy</Link></li>
-            <li><Link className="hover:text-white" href="/terms">Terms</Link></li>
-          </ul>
+
+        {/* Oversized mark as a closing signature */}
+        <div aria-hidden className="pointer-events-none -mb-[3.2vw] flex select-none justify-end text-bone/[0.07]">
+          <Mark className="h-[16vw] max-h-56 w-auto" />
         </div>
       </div>
-      <div className="border-t border-white/[0.05]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-slate-500 sm:px-6 md:flex-row md:justify-between lg:px-8">
+      <div className="relative border-t border-bone/10 bg-ink">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-xs text-ash-400 sm:px-8 md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {brand.legalName}. All rights reserved.</p>
           <p className="max-w-2xl md:text-right">
-            Calculator outputs and interface examples are illustrative. They are not guarantees of results or
-            representations of past client work.
+            Calculator outputs are estimates. They are not guarantees of results or representations of past client
+            work.
           </p>
         </div>
       </div>

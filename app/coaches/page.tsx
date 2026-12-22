@@ -116,11 +116,10 @@ export default function CoachesPage() {
         {/* Hero */}
         <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy-950 pb-20 pt-28 sm:pt-36 lg:pb-28">
           <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-          <div aria-hidden className="absolute left-1/2 top-[-280px] h-[560px] w-[1100px] -translate-x-1/2 rounded-full bg-electric-600/25 blur-[120px]" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8">
             <div className="animate-fade-up">
               <p className="inline-flex items-center gap-2.5 rounded-full border border-electric-400/30 bg-electric-500/10 py-1.5 pl-1.5 pr-3.5 text-[13px] text-electric-200">
-                <span className="whitespace-nowrap rounded-full bg-electric-500 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
+                <span className="whitespace-nowrap rounded-full bg-electric-500 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink">
                   For baseball staffs
                 </span>
                 <span className="whitespace-nowrap">Now in development</span>
@@ -129,7 +128,7 @@ export default function CoachesPage() {
                 id="hero-title"
                 className="mt-7 text-balance text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[3.4rem] lg:text-[4rem]"
               >
-                Your next assistant coach <span className="text-gradient">doesn&rsquo;t need a salary.</span>
+                Your next assistant coach <span className="text-ash-400">doesn&rsquo;t need a salary.</span>
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-slate-300 sm:text-xl">
                 PlayMakr is an AI assistant built for baseball staffs. It does your program&rsquo;s office work. You
@@ -238,12 +237,12 @@ export default function CoachesPage() {
         <Section tone="light" labelledBy="how-title">
           <SectionHeading id="how-title" tone="light" eyebrow="How it works" title="You stay in control of every message." align="center" />
           <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-gradient-to-r from-electric-500/0 via-electric-500/40 to-electric-500/0 lg:block" />
+            <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-ink/20 lg:block" />
             {steps.map((s, i) => (
               <Reveal as="li" key={s.name} className="relative text-center">
                 <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-900 text-electric-300 shadow-lg shadow-navy-900/20">
                   <s.icon size={22} aria-hidden />
-                  <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-electric-500 font-mono text-[11px] font-semibold text-white ring-4 ring-paper">
+                  <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-ink font-mono text-[11px] font-semibold text-bone ring-4 ring-paper">
                     {i + 1}
                   </span>
                 </span>
@@ -320,7 +319,6 @@ export default function CoachesPage() {
         {/* Claim form */}
         <section id="claim" aria-labelledby="claim-title" className="relative overflow-hidden bg-navy-950 py-20 sm:py-28">
           <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_bottom,black_25%,transparent_70%)]" />
-          <div aria-hidden className="absolute bottom-[-300px] left-1/2 h-[560px] w-[1000px] -translate-x-1/2 rounded-full bg-electric-600/20 blur-[120px]" />
           <div className="relative mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-16 lg:px-8">
             <div>
               <Eyebrow>10 free spots</Eyebrow>

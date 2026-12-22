@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import { Section, SectionHeading } from "@/components/ui/section";
+import { Eyebrow, Section } from "@/components/ui/section";
 
 export const faqs = [
   {
@@ -43,22 +43,25 @@ export const faqs = [
 export function Faq() {
   return (
     <Section id="faq" tone="light" labelledBy="faq-title">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-        <SectionHeading
-          id="faq-title"
-          tone="light"
-          eyebrow="FAQ"
-          title="Questions executives ask us."
-          lede="Pricing, ownership, timelines and integrations are always defined in a written agreement. These are the general answers."
-        />
-        <div className="divide-y divide-slate-200 border-y border-slate-200">
-          {faqs.map((f) => (
-            <details key={f.q} className="group">
-              <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-left text-[16.5px] font-medium text-navy-900 hover:text-electric-700">
-                {f.q}
-                <Plus size={18} className="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-45" aria-hidden />
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <Eyebrow tone="light" n="06">FAQ</Eyebrow>
+          <h2 id="faq-title" className="font-display text-balance text-[2.35rem] leading-[0.95] text-ink sm:text-[3.4rem]">
+            Questions executives ask us.
+          </h2>
+          <p className="mt-6 max-w-md text-pretty text-[17px] leading-relaxed text-ash-600">
+            Pricing, ownership, timelines and integrations are always defined in a written agreement. These are the general answers.
+          </p>
+        </div>
+        <div className="border-t border-ink lg:col-span-7">
+          {faqs.map((f, i) => (
+            <details key={f.q} className="group border-b border-ink/15">
+              <summary className="flex cursor-pointer items-baseline gap-5 py-6 text-left text-[17px] font-semibold leading-snug text-ink">
+                <span className="label w-6 shrink-0 tabular-nums text-ash-500">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex-1">{f.q}</span>
+                <Plus size={18} className="shrink-0 self-center text-ink transition-transform duration-300 group-open:rotate-45" aria-hidden />
               </summary>
-              <p className="-mt-1 pb-6 pr-10 text-[15px] leading-relaxed text-slate-600">{f.a}</p>
+              <p className="-mt-1 pb-7 pl-11 pr-10 text-[15.5px] leading-relaxed text-ash-600">{f.a}</p>
             </details>
           ))}
         </div>

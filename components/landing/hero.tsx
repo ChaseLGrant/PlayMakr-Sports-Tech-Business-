@@ -1,11 +1,12 @@
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { CtaLink } from "@/components/ui/tracked-link";
 import { brand } from "@/lib/brand";
-import { HeroDashboard } from "./hero-dashboard";
+import { photos } from "@/lib/photos";
 
 const headline = (
   <>
-    Transform and Scale <span className="text-gradient">Your Sports Business.</span>
+    Transform and Scale <span className="text-ash-400">Your Sports Business.</span>
   </>
 );
 
@@ -24,53 +25,70 @@ const promises = ["Free report", "Custom build", "First month free", "No contrac
 
 export function Hero({ variant }: { variant: "A" | "B" }) {
   const v = heroVariants[variant];
+  const photo = photos.fridayNight;
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy-950 pb-16 pt-28 sm:pb-24 sm:pt-40">
-      <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-      <div aria-hidden className="absolute left-1/2 top-[-280px] h-[560px] w-[1100px] -translate-x-1/2 rounded-full bg-electric-600/25 blur-[120px]" />
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-ink pt-16 sm:pt-[4.5rem]">
+      {/* Photo: right half on desktop, full-bleed band under the copy on mobile */}
+      <div className="absolute inset-y-0 right-0 hidden w-[41%] lg:block">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          priority
+          sizes="41vw"
+          placeholder="blur"
+          className="animate-fade-in object-cover"
+          style={{ objectPosition: photo.position }}
+        />
+        <div aria-hidden className="absolute inset-y-0 left-0 w-px bg-bone/15" />
+      </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8">
-        <div className="animate-fade-up">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex min-h-[min(calc(100svh-4.5rem),60rem)] flex-col justify-center py-14 sm:py-20 lg:w-[57%] lg:pr-10">
           <a
             href="#founding-100"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-amber-300/30 bg-amber-300/10 py-1.5 pl-1.5 pr-3.5 text-[13px] text-amber-100 transition-colors hover:border-amber-300/60"
+            className="animate-fade-up group inline-flex w-fit max-w-full items-center gap-2.5 border border-bone/25 py-1 pl-1 pr-3 text-[12px] text-ash-200 transition-colors hover:border-bone sm:gap-3 sm:pr-3.5 sm:text-[13px]"
           >
-            <span className="whitespace-nowrap rounded-full bg-amber-300 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-navy-950">
-              {brand.programName}
-            </span>
+            <span className="label whitespace-nowrap bg-bone px-2 py-1.5 text-[10px] text-ink">{brand.programName}</span>
             <span className="whitespace-nowrap">Capped at {brand.foundingCap} organizations</span>
-            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
+            <ArrowRight size={14} className="hidden transition-transform group-hover:translate-x-0.5 sm:block" aria-hidden />
           </a>
 
           <h1
             id="hero-title"
-            className="mt-7 text-balance text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:text-[4rem] lg:text-[4.75rem]"
+            className="font-display animate-fade-up mt-8 text-[3.05rem] leading-[0.9] text-bone [animation-delay:80ms] sm:text-[4.6rem] lg:text-[4.5rem] xl:text-[5.35rem]"
           >
             {v.headline}
           </h1>
-          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-slate-300 sm:text-xl">{v.sub}</p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <CtaLink href="/apply?offer=free-month" location={`hero_${variant}_primary`}>
-              Claim My Free Report <ArrowRight size={17} aria-hidden />
-            </CtaLink>
-            <CtaLink href="/#choose" location={`hero_${variant}_secondary`} variant="secondary">
-              Choose Your Business <ArrowDown size={16} aria-hidden />
-            </CtaLink>
+          <div className="animate-fade-up mt-8 grid gap-8 [animation-delay:160ms] sm:mt-10">
+            <p className="max-w-xl text-pretty text-[17px] leading-relaxed text-ash-300 sm:text-lg">{v.sub}</p>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <CtaLink href="/apply?offer=free-month" location={`hero_${variant}_primary`} size="lg">
+                Claim My Free Report <ArrowRight size={16} aria-hidden />
+              </CtaLink>
+              <CtaLink href="/#choose" location={`hero_${variant}_secondary`} variant="secondary" size="lg">
+                Choose Your Business <ArrowDown size={15} aria-hidden />
+              </CtaLink>
+            </div>
+
+            <ul className="grid max-w-2xl grid-cols-2 border-t border-bone/15 sm:grid-cols-4">
+              {promises.map((p, i) => (
+                <li
+                  key={p}
+                  className={`label whitespace-nowrap border-bone/15 py-4 text-[10px] text-ash-300 ${i % 2 ? "pl-4 sm:pl-4" : ""} ${i > 0 ? "sm:border-l sm:pl-4" : ""} ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""}`}
+                >
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] text-slate-400">
-            {promises.map((p) => (
-              <li key={p} className="flex items-center gap-1.5">
-                <Check size={14} className="text-electric-300" aria-hidden /> {p}
-              </li>
-            ))}
-          </ul>
         </div>
+      </div>
 
-        <div className="hidden animate-fade-up [animation-delay:150ms] lg:block">
-          <HeroDashboard />
-        </div>
+      <div className="relative aspect-[4/3] w-full border-t border-bone/15 lg:hidden">
+        <Image src={photo.src} alt="" fill sizes="100vw" placeholder="blur" className="object-cover" style={{ objectPosition: photo.position }} />
       </div>
     </section>
   );

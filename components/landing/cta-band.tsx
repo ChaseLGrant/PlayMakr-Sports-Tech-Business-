@@ -15,23 +15,33 @@ export function CtaBand({
   line?: string;
   tone?: "dark" | "light";
 }) {
+  const dark = tone === "dark";
   return (
-    <div className={cn(tone === "dark" ? "bg-navy-950" : "bg-paper")}>
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className={cn(dark ? "bg-ink" : "bg-bone")}>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div
           className={cn(
-            "flex flex-col items-start gap-4 rounded-2xl border px-6 py-5 sm:flex-row sm:items-center sm:justify-between",
-            tone === "dark" ? "border-electric-400/20 bg-electric-500/[0.07]" : "border-navy-900/10 bg-white shadow-sm",
+            "flex flex-col items-start gap-6 border-y py-8 sm:flex-row sm:items-center sm:justify-between sm:gap-10",
+            dark ? "border-bone/15" : "border-ink/15",
           )}
         >
-          <div>
-            <p className={cn("text-[15px] font-semibold", tone === "dark" ? "text-white" : "text-navy-900")}>{line}</p>
-            <p className={cn("mt-1 text-[13px]", tone === "dark" ? "text-slate-400" : "text-slate-500")}>
-              {brand.programName}: founding terms are capped at {brand.foundingCap} organizations.
-            </p>
+          <div className="flex gap-5">
+            <span aria-hidden className={cn("mt-1.5 hidden h-3 w-3 shrink-0 -skew-x-[17deg] sm:block", dark ? "bg-bone" : "bg-ink")} />
+            <div>
+              <p className={cn("text-[17px] font-semibold leading-snug", dark ? "text-bone" : "text-ink")}>{line}</p>
+              <p className={cn("mt-1.5 text-[13px]", dark ? "text-ash-400" : "text-ash-600")}>
+                {brand.programName}: founding terms are capped at {brand.foundingCap} organizations.
+              </p>
+            </div>
           </div>
-          <CtaLink href={href} location={location} size="md" className="w-full shrink-0 sm:w-auto">
-            Claim My Free Report <ArrowRight size={16} aria-hidden />
+          <CtaLink
+            href={href}
+            location={location}
+            size="md"
+            variant={dark ? "primary" : "ink"}
+            className="w-full shrink-0 sm:w-auto"
+          >
+            Claim My Free Report <ArrowRight size={15} aria-hidden />
           </CtaLink>
         </div>
       </div>

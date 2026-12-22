@@ -81,7 +81,7 @@ function formatField(unit: Field["unit"], v: number) {
   return formatNumber(v);
 }
 
-export function RevenueCalculator() {
+export function RevenueCalculator({ n = "03" }: { n?: string } = {}) {
   const router = useRouter();
   const [inputs, setInputs] = useState<CalculatorInputs>(defaultCalculatorInputs);
   const touched = useRef(new Set<string>());
@@ -135,23 +135,24 @@ export function RevenueCalculator() {
   const scaleMax = Math.max(1, ...bars.map((b) => b.value), results.laborCapacityValue);
 
   return (
-    <Section id="calculator" tone="dark" labelledBy="calc-title" className="border-y border-white/[0.05]">
+    <Section id="calculator" tone="dark" labelledBy="calc-title">
       <SectionHeading
         id="calc-title"
+        n={n}
         eyebrow="The cost of waiting"
         title="What Is Your Current Setup Costing You Every Month?"
         lede="Plug in your numbers. Every formula is shown, nothing is counted twice, and you will see what each month of waiting costs."
       />
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+      <div className="mt-14 grid gap-6 sm:mt-20 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-8">
         {/* Inputs */}
-        <div className="rounded-2xl border border-white/[0.08] bg-navy-900/60 p-5 sm:p-7">
+        <div className="border border-bone/15 p-5 sm:p-8">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-white">Your numbers</p>
+            <p className="label text-bone">Your numbers</p>
             <button
               type="button"
               onClick={() => setInputs(defaultCalculatorInputs)}
-              className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-slate-400 hover:bg-white/5 hover:text-white"
+              className="label inline-flex items-center gap-1.5 px-2 py-1 text-[10px] text-ash-400 hover:text-bone"
             >
               <RotateCcw size={13} aria-hidden /> Reset
             </button>
@@ -159,7 +160,7 @@ export function RevenueCalculator() {
           <div className="mt-2 space-y-8">
             {groups.map((g) => (
               <fieldset key={g.title} className="space-y-5">
-                <legend className="mb-4 mt-4 w-full border-b border-white/[0.06] pb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-electric-300">
+                <legend className="label mb-4 mt-4 w-full border-b border-bone/15 pb-3 text-ash-300">
                   {g.title}
                 </legend>
                 {g.fields.map((f) => (
@@ -172,16 +173,16 @@ export function RevenueCalculator() {
 
         {/* Results */}
         <div className="lg:sticky lg:top-24">
-          <div className="overflow-hidden rounded-2xl border border-electric-400/25 bg-gradient-to-b from-navy-800 to-navy-900 shadow-[0_30px_80px_-30px_rgb(47_124_246/0.45)]">
+          <div className="overflow-hidden border border-bone/40">
             <div className="p-6 sm:p-8" aria-live="polite">
-              <p className="text-sm text-slate-400">Total illustrative annual opportunity</p>
-              <p className="mt-2 text-[2.6rem] font-semibold leading-none tracking-tight text-white tabular-nums sm:text-6xl">
+              <p className="label text-ash-300">Total estimated annual opportunity</p>
+              <p className="font-display mt-4 text-[3rem] leading-none text-bone tabular-nums sm:text-[4.5rem]">
                 <AnimatedNumber value={results.totalOpportunity} format={(n) => formatCurrency(n)} />
               </p>
-              <p className="mt-3 text-sm text-slate-400">
+              <p className="mt-3 text-sm text-ash-400">
                 {results.opportunityPctOfRevenue !== null ? (
                   <>
-                    About <span className="font-medium text-slate-200">{results.opportunityPctOfRevenue.toFixed(1)}%</span> of annual revenue ·{" "}
+                    About <span className="font-medium text-ash-100">{results.opportunityPctOfRevenue.toFixed(1)}%</span> of annual revenue ·{" "}
                   </>
                 ) : null}
                 estimate, not a guarantee
@@ -191,33 +192,33 @@ export function RevenueCalculator() {
                 {bars.map((b) => (
                   <li key={b.label} className="group">
                     <div className="flex items-baseline justify-between gap-4 text-sm">
-                      <span className="text-slate-300">{b.label}</span>
-                      <span className="font-semibold tabular-nums text-white">
+                      <span className="text-ash-200">{b.label}</span>
+                      <span className="font-semibold tabular-nums text-bone">
                         <AnimatedNumber value={b.value} format={(n) => formatCurrency(n)} />
                       </span>
                     </div>
-                    <div className="mt-2 h-2 rounded-full bg-white/[0.06]">
+                    <div className="mt-2 h-[3px] bg-bone/10">
                       <div
-                        className="h-full rounded-full bg-series-1 transition-[width] duration-500"
+                        className="h-full bg-bone transition-[width] duration-500"
                         style={{ width: `${(b.value / scaleMax) * 100}%` }}
                       />
                     </div>
-                    <p className="mt-1.5 font-mono text-[11px] text-slate-500">{b.formula}</p>
+                    <p className="mt-1.5 font-mono text-[11px] text-ash-400">{b.formula}</p>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-7 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
+              <div className="mt-8 border-t border-bone/15 pt-5">
                 <div className="flex items-baseline justify-between gap-4 text-sm">
-                  <span className="text-slate-300">Labor capacity freed</span>
-                  <span className="font-semibold tabular-nums text-white">
+                  <span className="text-ash-200">Labor capacity freed</span>
+                  <span className="font-semibold tabular-nums text-bone">
                     {formatNumber(results.hoursFreedPerYear)} hrs / yr
                   </span>
                 </div>
-                <div className="mt-2 h-2 rounded-full bg-white/[0.06]">
-                  <div className="hatch h-full rounded-full transition-[width] duration-500" style={{ width: `${(results.laborCapacityValue / scaleMax) * 100}%` }} />
+                <div className="mt-2 h-[7px] bg-bone/10">
+                  <div className="hatch h-full transition-[width] duration-500" style={{ width: `${(results.laborCapacityValue / scaleMax) * 100}%` }} />
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                <p className="mt-2 text-xs leading-relaxed text-ash-400">
                   Valued at {formatCurrency(results.laborCapacityValue)} of staff time. This is capacity, not guaranteed
                   payroll savings. Only the {inputs.cashRealizationPct}% you marked as cash savings is included in the total.
                 </p>
@@ -226,8 +227,8 @@ export function RevenueCalculator() {
               {results.warnings.length > 0 && (
                 <ul className="mt-5 space-y-2">
                   {results.warnings.map((w) => (
-                    <li key={w} className="flex gap-2.5 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-3 text-xs leading-relaxed text-amber-100">
-                      <AlertTriangle size={15} className="mt-px shrink-0 text-amber-300" aria-hidden />
+                    <li key={w} className="flex gap-2.5 border border-bone/25 p-3 text-xs leading-relaxed text-ash-100">
+                      <AlertTriangle size={15} className="mt-px shrink-0 text-bone" aria-hidden />
                       {w}
                     </li>
                   ))}
@@ -235,10 +236,10 @@ export function RevenueCalculator() {
               )}
 
               <details className="group mt-5 text-sm">
-                <summary className="inline-flex cursor-pointer items-center gap-1.5 text-slate-400 hover:text-white">
+                <summary className="inline-flex cursor-pointer items-center gap-1.5 text-ash-300 hover:text-bone">
                   <Info size={14} aria-hidden /> How we calculate this
                 </summary>
-                <ul className="mt-3 space-y-2 rounded-lg bg-black/20 p-4 font-mono text-[11.5px] leading-relaxed text-slate-400">
+                <ul className="mt-3 space-y-2 border border-bone/10 p-4 font-mono text-[11.5px] leading-relaxed text-ash-300">
                   <li>Revenue = monthly leads × 12 × (achievable % − current %) × first-year value</li>
                   <li>Hours freed = weekly admin hours × 52 × % eliminated</li>
                   <li>Capacity value = hours freed × hourly cost (reported, not totaled)</li>
@@ -249,35 +250,35 @@ export function RevenueCalculator() {
               </details>
             </div>
 
-            <div className="border-t border-amber-300/20 bg-amber-300/[0.06] p-6 sm:p-8" aria-live="polite">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-200">The cost of waiting</p>
+            <div className="bg-bone p-6 text-ink sm:p-8" aria-live="polite">
+              <p className="label text-ash-600">The cost of waiting</p>
               <div className="mt-3 grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[1.75rem] font-semibold leading-none tracking-tight text-white tabular-nums sm:text-4xl">
+                  <p className="font-display text-[2rem] leading-none text-ink tabular-nums sm:text-[2.75rem]">
                     <AnimatedNumber value={results.totalOpportunity / 12} format={(n) => formatCurrency(n)} />
                   </p>
-                  <p className="mt-1.5 text-xs text-slate-400">left on the table every month you wait</p>
+                  <p className="mt-2 text-xs text-ash-600">left on the table every month you wait</p>
                 </div>
                 <div>
-                  <p className="text-[1.75rem] font-semibold leading-none tracking-tight text-white tabular-nums sm:text-4xl">
+                  <p className="font-display text-[2rem] leading-none text-ink tabular-nums sm:text-[2.75rem]">
                     <AnimatedNumber value={results.hoursFreedPerYear / 12} format={(n) => formatNumber(Math.round(n))} />
                   </p>
-                  <p className="mt-1.5 text-xs text-slate-400">staff hours a month spent on work a system could do</p>
+                  <p className="mt-2 text-xs text-ash-600">staff hours a month spent on work a system could do</p>
                 </div>
               </div>
-              <p className="mt-3 text-xs text-slate-500">Your annual total ÷ 12 and hours freed ÷ 12, from the numbers you entered. Illustrative, not a guarantee.</p>
+              <p className="mt-4 border-t border-ink/15 pt-3 text-xs text-ash-600">Your annual total ÷ 12 and hours freed ÷ 12, from the numbers you entered. An estimate, not a guarantee.</p>
             </div>
 
-            <div className="border-t border-white/[0.07] bg-navy-950/60 p-6 sm:p-8">
-              <p className="text-lg font-semibold text-white">Stop the Leak. Start With a Free Report.</p>
-              <p className="mt-1.5 text-sm text-slate-400">Your calculator inputs can be attached to your application so we start from your numbers.</p>
+            <div className="border-t border-bone/15 p-6 sm:p-8">
+              <p className="font-display text-[1.6rem] leading-none text-bone">Stop the Leak. Start With a Free Report.</p>
+              <p className="mt-3 text-sm text-ash-400">Your calculator inputs can be attached to your application so we start from your numbers.</p>
               <button type="button" onClick={goToAudit} className={buttonClass("primary", "lg", "mt-5 w-full")}>
                 Claim My Free Report <ArrowRight size={17} aria-hidden />
               </button>
             </div>
           </div>
-          <p className="mt-4 px-1 text-xs leading-relaxed text-slate-500">
-            Estimates are illustrative and based entirely on the values you enter. They are not a guarantee or
+          <p className="mt-4 px-1 text-xs leading-relaxed text-ash-400">
+            Estimates are based entirely on the values you enter. They are not a guarantee or
             prediction of results. Actual outcomes depend on your organization, market, execution and many other factors.
           </p>
         </div>
@@ -295,11 +296,11 @@ function InputRow({ field, value, onChange }: { field: Field; value: number; onC
   return (
     <div>
       <div className="flex items-center justify-between gap-4">
-        <label htmlFor={id} className="text-[14px] text-slate-300">
+        <label htmlFor={id} className="text-[14px] text-ash-200">
           {field.label}
         </label>
-        <div className="flex h-9 shrink-0 items-center rounded-lg border border-white/10 bg-navy-950 px-2.5 focus-within:border-electric-400">
-          {isMoney && <span className="text-sm text-slate-500">$</span>}
+        <div className="flex h-9 shrink-0 items-center border border-bone/20 bg-ink px-2.5 focus-within:border-bone">
+          {isMoney && <span className="text-sm text-ash-400">$</span>}
           <input
             id={id}
             type="text"
@@ -312,11 +313,11 @@ function InputRow({ field, value, onChange }: { field: Field; value: number; onC
             onFocus={(e) => e.currentTarget.select()}
             aria-describedby={helpId}
             className={cn(
-              "w-[6.5rem] bg-transparent text-right text-sm font-medium tabular-nums text-white outline-none",
+              "w-[6.5rem] bg-transparent text-right text-sm font-medium tabular-nums text-bone outline-none",
               field.key === "annualRevenue" && "w-[7.5rem]",
             )}
           />
-          {suffix && <span className="ml-1 text-sm text-slate-500">{suffix}</span>}
+          {suffix && <span className="ml-1 text-sm text-ash-400">{suffix}</span>}
         </div>
       </div>
       <input
@@ -332,7 +333,7 @@ function InputRow({ field, value, onChange }: { field: Field; value: number; onC
         style={{ "--fill": `${fill}%` } as React.CSSProperties}
       />
       {field.help && (
-        <p id={helpId} className="text-xs leading-relaxed text-slate-500">
+        <p id={helpId} className="text-xs leading-relaxed text-ash-400">
           {field.help}
         </p>
       )}

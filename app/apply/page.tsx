@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { PageTracker } from "@/components/site/page-tracker";
@@ -24,15 +23,14 @@ export default function ApplyPage() {
     <>
       <Header />
       <PageTracker />
-      <main id="main" className="relative overflow-hidden bg-navy-950 pb-24 pt-28 sm:pt-32">
-        <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.45fr_1fr] lg:px-8">
+      <main id="main" className="relative overflow-hidden bg-ink pb-24 pt-28 sm:pt-36">
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.45fr_1fr]">
           <div>
             <Eyebrow>{brand.programName}</Eyebrow>
-            <h1 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h1 className="font-display text-balance text-[2.4rem] leading-[0.95] text-bone sm:text-[3.2rem]">
               Apply for Your Free Sports Technology &amp; Revenue Audit
             </h1>
-            <p className="mt-3 max-w-xl text-slate-400">
+            <p className="mt-5 max-w-xl text-ash-300">
               Four short steps. Your answers help us prepare an audit that focuses on what matters most to your organization.
             </p>
             <div className="mt-8">
@@ -40,26 +38,26 @@ export default function ApplyPage() {
             </div>
           </div>
 
-          <aside className="space-y-6 lg:pt-[7.5rem]">
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">What happens next</h2>
+          <aside className="space-y-6 lg:pt-[9.5rem]">
+            <div className="border border-bone/15 p-6">
+              <h2 className="label text-ash-300">What happens next</h2>
               <ol className="mt-5 space-y-5">
                 {next.map((n, i) => (
                   <li key={n.t} className="flex gap-4">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-electric-500/15 font-mono text-xs text-electric-300">
-                      {i + 1}
+                    <span className="label w-6 shrink-0 pt-1 tabular-nums text-ash-400">
+                      0{i + 1}
                     </span>
                     <div>
-                      <p className="font-medium text-white">{n.t}</p>
-                      <p className="mt-0.5 text-sm text-slate-400">{n.d}</p>
+                      <p className="font-semibold text-bone">{n.t}</p>
+                      <p className="mt-0.5 text-sm text-ash-300">{n.d}</p>
                     </div>
                   </li>
                 ))}
               </ol>
             </div>
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-400">Your audit includes</h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+            <div className="border border-bone/15 p-6">
+              <h2 className="label text-ash-300">Your audit includes</h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-ash-200">
                 {[
                   "Software & workflow review",
                   "Redundant subscription check",
@@ -69,11 +67,11 @@ export default function ApplyPage() {
                   "Prioritized recommendations",
                 ].map((x) => (
                   <li key={x} className="flex items-center gap-2.5">
-                    <CheckCircle2 size={15} className="shrink-0 text-electric-400" aria-hidden /> {x}
+                    <span aria-hidden className="h-[6px] w-[6px] shrink-0 -skew-x-[17deg] bg-bone" /> {x}
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-slate-500">
+              <p className="mt-5 border-t border-bone/15 pt-4 text-xs leading-relaxed text-ash-400">
                 The audit is free. Custom implementation is a separate paid service, scoped and priced in a written proposal.
               </p>
             </div>

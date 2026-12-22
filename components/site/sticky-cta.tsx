@@ -16,14 +16,14 @@ export function StickyMobileCta({ href = "/apply?offer=free-month", location }: 
   }, []);
   return (
     <>
-      <div aria-hidden className="h-20 sm:hidden" />
+      <div aria-hidden className="h-[4.5rem] bg-ink sm:hidden" />
       <div
         className={cn(
-          "fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-950/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 sm:hidden",
+          "fixed inset-x-0 bottom-0 z-40 border-t border-bone/15 bg-ink p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 sm:hidden",
           show ? "translate-y-0" : "translate-y-full",
         )}
       >
-        <CtaLink href={href} location={location} size="md" className="w-full">
+        <CtaLink href={href} location={location} size="md" className="h-12 w-full">
           Claim My Free Report <ArrowRight size={16} aria-hidden />
         </CtaLink>
       </div>

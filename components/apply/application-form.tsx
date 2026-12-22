@@ -189,20 +189,20 @@ export function ApplicationForm() {
   const calcTotal = calc ? calculateOpportunity(calc).totalOpportunity : null;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-2xl border border-white/[0.08] bg-navy-900/70 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.9)]">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-[3px] border border-bone/15 bg-navy-900/70">
       {/* Progress */}
       <div className="border-b border-white/[0.06] px-5 pb-5 pt-6 sm:px-8">
         <div className="flex items-center justify-between text-xs">
           <span className="font-mono uppercase tracking-[0.16em] text-electric-300">
             Step {step + 1} of {stepOrder.length}
           </span>
-          <span className="text-slate-500">About 3 minutes</span>
+          <span className="text-ash-400">About 3 minutes</span>
         </div>
         <ol className="mt-4 grid grid-cols-4 gap-2" aria-label="Application progress">
           {stepOrder.map((s, i) => (
             <li key={s} className="min-w-0">
               <div className={cn("h-1 rounded-full transition-colors", i <= step ? "bg-electric-500" : "bg-white/10")} />
-              <p className={cn("mt-2 hidden truncate text-[11px] sm:block", i === step ? "text-white" : "text-slate-500")}>
+              <p className={cn("mt-2 hidden truncate text-[11px] sm:block", i === step ? "text-bone" : "text-ash-400")}>
                 {i < step && <Check size={11} className="mr-1 inline text-electric-400" aria-hidden />}
                 {stepMeta[s].title}
               </p>
@@ -213,7 +213,7 @@ export function ApplicationForm() {
       </div>
 
       <div className="px-5 py-7 sm:px-8">
-        <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold text-white outline-none">
+        <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold text-bone outline-none">
           {meta.title}
         </h2>
         <p className="mt-1 text-sm text-slate-400">{meta.sub}</p>
@@ -255,10 +255,10 @@ export function ApplicationForm() {
               </div>
 
               {calc && calcTotal !== null && (
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-electric-400/25 bg-electric-500/[0.07] p-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-[3px] border border-electric-400/25 bg-electric-500/[0.07] p-4">
                   <input type="checkbox" checked={includeCalc} onChange={(e) => setIncludeCalc(e.target.checked)} className="mt-0.5 h-4 w-4 accent-electric-500" />
                   <span className="text-sm">
-                    <span className="flex items-center gap-1.5 font-medium text-white">
+                    <span className="flex items-center gap-1.5 font-medium text-bone">
                       <Calculator size={14} aria-hidden /> Include my calculator estimates
                     </span>
                     <span className="mt-0.5 block text-slate-400">
@@ -280,10 +280,10 @@ export function ApplicationForm() {
                   <Link href="/privacy" target="_blank" className="text-electric-300 underline underline-offset-2 hover:text-electric-200">
                     Privacy Policy
                   </Link>
-                  . <span className="text-slate-500">(Required)</span>
+                  . <span className="text-ash-400">(Required)</span>
                 </CheckField>
                 <CheckField name="consentMarketing" checked={values.consentMarketing} onChange={(v) => set("consentMarketing", v)}>
-                  Send me occasional insights and updates by email. You can unsubscribe anytime. <span className="text-slate-500">(Optional)</span>
+                  Send me occasional insights and updates by email. You can unsubscribe anytime. <span className="text-ash-400">(Optional)</span>
                 </CheckField>
               </fieldset>
 
@@ -304,7 +304,7 @@ export function ApplicationForm() {
         </div>
 
         {serverError && (
-          <p role="alert" className="mt-6 rounded-lg border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">
+          <p role="alert" className="mt-6 rounded-[3px] border border-bone/50 bg-bone/10 px-4 py-3 text-sm text-bone">
             {serverError}
           </p>
         )}
@@ -316,7 +316,7 @@ export function ApplicationForm() {
             <ArrowLeft size={16} aria-hidden /> Back
           </button>
         ) : (
-          <span className="flex items-center gap-1.5 text-xs text-slate-500">
+          <span className="flex items-center gap-1.5 text-xs text-ash-400">
             <Lock size={12} aria-hidden /> Your information stays private
           </span>
         )}
@@ -363,13 +363,13 @@ function useStoredCalculator(): CalculatorInputs | null {
 /* ---------- Fields ---------- */
 
 const inputBase =
-  "mt-2 block w-full rounded-xl border bg-navy-950 px-4 py-3 text-[15px] text-white placeholder:text-slate-600 outline-none transition-colors focus:border-electric-400 focus:ring-4 focus:ring-electric-500/15";
+  "mt-2 block w-full rounded-[3px] border bg-ink px-4 py-3 text-[15px] text-bone placeholder:text-ash-500 outline-none transition-colors focus:border-electric-400 focus:ring-4 focus:ring-electric-500/15";
 
 function FieldLabel({ htmlFor, label, optional }: { htmlFor: string; label: string; optional?: boolean }) {
   return (
     <label htmlFor={htmlFor} className="flex items-baseline justify-between text-sm font-medium text-slate-200">
       {label}
-      {optional && <span className="text-xs font-normal text-slate-500">Optional</span>}
+      {optional && <span className="text-xs font-normal text-ash-400">Optional</span>}
     </label>
   );
 }
@@ -377,7 +377,7 @@ function FieldLabel({ htmlFor, label, optional }: { htmlFor: string; label: stri
 function ErrorText({ id, error }: { id: string; error?: string }) {
   if (!error) return null;
   return (
-    <p id={id} className="mt-2 text-sm text-rose-300">
+    <p id={id} className="mt-2 text-sm text-bone">
       {error}
     </p>
   );
@@ -413,7 +413,7 @@ function TextField({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-err` : undefined}
-        className={cn(inputBase, error ? "border-rose-400/60" : "border-white/10")}
+        className={cn(inputBase, error ? "border-bone" : "border-white/10")}
         {...rest}
       />
       <ErrorText id={`${id}-err`} error={error} />
@@ -453,7 +453,7 @@ function TextArea({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-err` : undefined}
-        className={cn(inputBase, "resize-y", error ? "border-rose-400/60" : "border-white/10")}
+        className={cn(inputBase, "resize-y", error ? "border-bone" : "border-white/10")}
       />
       <ErrorText id={`${id}-err`} error={error} />
     </div>
@@ -489,15 +489,15 @@ function SelectField({
         className={cn(
           inputBase,
           "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222%22><path d=%22M4 6l4 4 4-4%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10",
-          !value && "text-slate-500",
-          error ? "border-rose-400/60" : "border-white/10",
+          !value && "text-ash-400",
+          error ? "border-bone" : "border-white/10",
         )}
       >
         <option value="" disabled>
           Select one…
         </option>
         {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-navy-900 text-white">
+          <option key={o.value} value={o.value} className="bg-navy-900 text-bone">
             {o.label}
           </option>
         ))}
@@ -530,7 +530,7 @@ function ChoiceGroup({
   return (
     <fieldset aria-describedby={error ? errId : undefined} aria-invalid={Boolean(error)}>
       <legend className="text-sm font-medium text-slate-200">{label}</legend>
-      {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
+      {hint && <p className="mt-0.5 text-xs text-ash-400">{hint}</p>}
       <div
         className={cn(
           "mt-2.5 grid grid-cols-2 gap-2",
@@ -545,11 +545,11 @@ function ChoiceGroup({
             <label
               key={o.value}
               className={cn(
-                "relative flex min-h-12 cursor-pointer items-center justify-center rounded-xl border px-3 py-2.5 text-center text-sm transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-electric-400",
+                "relative flex min-h-12 cursor-pointer items-center justify-center rounded-[3px] border px-3 py-2.5 text-center text-sm transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-electric-400",
                 checked
-                  ? "border-electric-400 bg-electric-500/15 text-white"
+                  ? "border-bone bg-bone text-ink"
                   : error
-                    ? "border-rose-400/40 text-slate-300 hover:border-white/25"
+                    ? "border-bone/50 text-slate-300 hover:border-white/25"
                     : "border-white/10 text-slate-300 hover:border-white/25 hover:bg-white/[0.03]",
               )}
             >

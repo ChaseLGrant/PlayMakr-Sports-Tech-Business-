@@ -20,7 +20,7 @@ type Values = {
 const empty: Values = { name: "", email: "", program: "", role: "", division: "", phone: "", timeSink: "" };
 
 const inputBase =
-  "mt-2 block w-full rounded-xl border bg-navy-950 px-4 py-3 text-base text-white placeholder:text-slate-600 outline-none transition-colors focus:border-electric-400 focus:ring-4 focus:ring-electric-500/15 sm:text-[15px]";
+  "mt-2 block w-full rounded-[3px] border bg-ink px-4 py-3 text-base text-white placeholder:text-ash-500 outline-none transition-colors focus:border-electric-400 focus:ring-4 focus:ring-electric-500/15 sm:text-[15px]";
 
 export function CoachForm() {
   const [values, setValues] = useState<Values>(empty);
@@ -114,26 +114,26 @@ export function CoachForm() {
           <Field id="name" label="Name" error={errors.name}>
             <input id="coach-name" name="name" autoComplete="name" value={values.name} onChange={(e) => set("name", e.target.value)}
               aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "coach-name-error" : undefined}
-              className={cn(inputBase, errors.name ? "border-rose-400/60" : "border-white/10")} placeholder="Coach Smith" />
+              className={cn(inputBase, errors.name ? "border-bone" : "border-white/10")} placeholder="Coach Smith" />
           </Field>
           <Field id="email" label="Email" error={errors.email}>
             <input id="coach-email" name="email" type="email" inputMode="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)}
               aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "coach-email-error" : undefined}
-              className={cn(inputBase, errors.email ? "border-rose-400/60" : "border-white/10")} placeholder="you@school.edu" />
+              className={cn(inputBase, errors.email ? "border-bone" : "border-white/10")} placeholder="you@school.edu" />
           </Field>
         </div>
 
         <Field id="program" label="School / program" error={errors.program}>
           <input id="coach-program" name="program" autoComplete="organization" value={values.program} onChange={(e) => set("program", e.target.value)}
             aria-invalid={Boolean(errors.program)} aria-describedby={errors.program ? "coach-program-error" : undefined}
-            className={cn(inputBase, errors.program ? "border-rose-400/60" : "border-white/10")} placeholder="e.g. State University Baseball" />
+            className={cn(inputBase, errors.program ? "border-bone" : "border-white/10")} placeholder="e.g. State University Baseball" />
         </Field>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id="role" label="Role" error={errors.role}>
             <select id="coach-role" name="role" value={values.role} onChange={(e) => set("role", e.target.value)}
               aria-invalid={Boolean(errors.role)} aria-describedby={errors.role ? "coach-role-error" : undefined}
-              className={cn(inputBase, "appearance-none bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10", values.role ? "" : "text-slate-500", errors.role ? "border-rose-400/60" : "border-white/10")}
+              className={cn(inputBase, "appearance-none bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10", values.role ? "" : "text-slate-500", errors.role ? "border-bone" : "border-white/10")}
               style={{ backgroundImage: chevron }}>
               <option value="" disabled>Choose your role</option>
               {coachRoles.map((o) => <option key={o.value} value={o.value} className="text-white">{o.label}</option>)}
@@ -152,7 +152,7 @@ export function CoachForm() {
         <Field id="phone" label="Phone" optional error={errors.phone}>
           <input id="coach-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" value={values.phone} onChange={(e) => set("phone", e.target.value)}
             aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "coach-phone-error" : undefined}
-            className={cn(inputBase, errors.phone ? "border-rose-400/60" : "border-white/10")} placeholder="(555) 555-0123" />
+            className={cn(inputBase, errors.phone ? "border-bone" : "border-white/10")} placeholder="(555) 555-0123" />
         </Field>
 
         <Field id="timeSink" label="What eats most of your time?" optional error={errors.timeSink}>
@@ -167,7 +167,7 @@ export function CoachForm() {
         </div>
 
         {serverError && (
-          <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">
+          <p role="alert" className="rounded-lg border border-bone/50 bg-bone/10 px-4 py-3 text-sm text-bone">
             {serverError}
           </p>
         )}
@@ -205,7 +205,7 @@ function Field({ id, label, optional, error, children }: { id: string; label: st
       </label>
       {children}
       {error && (
-        <p id={`coach-${id}-error`} className="mt-2 text-sm text-rose-300">
+        <p id={`coach-${id}-error`} className="mt-2 text-sm text-bone">
           {error}
         </p>
       )}

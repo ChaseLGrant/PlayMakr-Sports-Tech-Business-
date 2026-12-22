@@ -11,7 +11,6 @@ const items = [
 export function PhoneConcept() {
   return (
     <figure className="relative mx-auto w-full max-w-[320px]">
-      <div aria-hidden className="absolute -inset-10 rounded-full bg-electric-500/20 blur-[80px]" />
       <div className="relative rounded-[2.6rem] border border-white/15 bg-gradient-to-b from-navy-700 to-navy-900 p-2.5 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.9)]">
         <div className="relative overflow-hidden rounded-[2.1rem] bg-navy-950 px-4 pb-6 pt-3">
           <div aria-hidden className="mx-auto mb-4 h-6 w-24 rounded-full bg-black/80" />
@@ -36,7 +35,7 @@ export function PhoneConcept() {
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex h-11 items-center justify-center rounded-xl bg-electric-500 text-[14px] font-semibold text-white shadow-[0_8px_30px_-8px_rgb(47_124_246/0.7)]">
+          <div className="mt-4 flex h-11 items-center justify-center rounded-xl bg-bone text-[14px] font-semibold text-ink">
             Review &amp; approve
           </div>
           <p className="mt-2.5 text-center text-[11px] text-slate-500">Nothing sends until you tap approve.</p>

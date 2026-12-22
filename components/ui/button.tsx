@@ -1,19 +1,23 @@
 import { cn } from "@/lib/utils";
 
+/**
+ * Monochrome buttons. Square-ish corners, uppercase Archivo label, and a hard
+ * invert on hover. "primary" is bone on dark grounds; "ink" is black on light grounds.
+ */
 export const buttonStyles = {
-  base: "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-60 whitespace-nowrap",
+  base:
+    "group/btn inline-flex items-center justify-center gap-2.5 rounded-[3px] border font-display not-italic font-bold uppercase tracking-[0.08em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60 whitespace-nowrap [font-stretch:100%] [word-spacing:0.14em] [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5",
   size: {
-    md: "h-11 px-5 text-sm",
-    lg: "h-12 px-6 text-[15px] sm:h-13 sm:px-7",
+    md: "h-11 px-5 text-[12px]",
+    lg: "h-12 px-6 text-[13px] sm:h-[3.25rem] sm:px-7",
   },
   variant: {
-    primary:
-      "bg-electric-500 text-white shadow-[0_8px_30px_-8px_rgb(47_124_246/0.7)] hover:bg-electric-400 hover:shadow-[0_10px_36px_-8px_rgb(47_124_246/0.85)] active:translate-y-px",
-    secondary:
-      "border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/[0.08]",
-    dark: "bg-navy-900 text-white hover:bg-navy-800",
-    outlineDark: "border border-navy-900/15 text-navy-900 hover:border-navy-900/40 hover:bg-navy-900/[0.03]",
-    ghost: "text-slate-300 hover:text-white",
+    primary: "border-bone bg-bone text-ink hover:bg-transparent hover:text-bone",
+    secondary: "border-bone/35 bg-transparent text-bone hover:border-bone hover:bg-bone hover:text-ink",
+    ink: "border-ink bg-ink text-bone hover:bg-transparent hover:text-ink",
+    dark: "border-ink bg-ink text-bone hover:bg-transparent hover:text-ink",
+    outlineDark: "border-ink/30 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-bone",
+    ghost: "border-transparent text-ash-300 hover:text-bone",
   },
 };
 
