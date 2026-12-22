@@ -1,5 +1,5 @@
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
-import { Section, Eyebrow } from "@/components/ui/section";
+import { Section } from "@/components/ui/section";
 import { CtaLink } from "@/components/ui/tracked-link";
 import { brand } from "@/lib/brand";
 
@@ -12,12 +12,11 @@ const auditIncludes = [
   "Keep it month to month, or walk away",
 ];
 
-const benefits = [
+const founderOnly = [
   { t: "First month free", d: "Use your custom system fully for 30 days before paying anything." },
-  { t: "No contract", d: "Month to month after the trial. Cancel anytime." },
-  { t: "Works with what you have", d: "We fix and connect your current software. No rip-and-replace." },
-  { t: "Founding rate locked in", d: "Founding partners keep their monthly rate as long as they stay." },
-  { t: "Priority builds", d: "Founding partners are built first." },
+  { t: "A custom build", d: "Built around how you actually run, connected to the tools you already use." },
+  { t: "Founding rate locked in", d: "Keep your monthly rate for as long as you stay." },
+  { t: "Built first", d: "Founding partners go to the front of the build line." },
 ];
 
 const criteria = [
@@ -39,13 +38,14 @@ export function Founding100({ enrolled }: { enrolled: number | null }) {
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgb(47_124_246/0.22),transparent)]" />
       <div className="relative">
         <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow>{brand.programName}</Eyebrow>
-          <h2 id="founding-title" className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-[2.75rem] sm:leading-[1.1]">
-            A Custom System Built for You. Your First Month Is Free.
+          <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-amber-200">
+            {brand.programName} · capped at {cap} organizations
+          </p>
+          <h2 id="founding-title" className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-[3.1rem] sm:leading-[1.06]">
+            Founding Terms Go to the First {cap}. <span className="text-gradient">Then They Close.</span>
           </h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-slate-400">
-            We build custom fixes for the gaps your current software leaves, then you use them free for 30 days. {`Founding spots are capped at ${cap} `}
-            sports organizations.
+            We are taking on {cap} founding sports organizations. Founding partners get their custom system built first and use it free for the first month. When the {cap} spots are filled, the founding terms are gone.
           </p>
           {enrolled !== null && (
             <div className="mx-auto mt-8 max-w-sm">
@@ -69,11 +69,21 @@ export function Founding100({ enrolled }: { enrolled: number | null }) {
           )}
         </div>
 
-        <div className="mt-14 rounded-3xl bg-gradient-to-b from-electric-400/50 via-white/10 to-white/5 p-px">
+        <ul className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {founderOnly.map((b) => (
+            <li key={b.t} className="rounded-2xl border border-amber-300/20 bg-gradient-to-b from-amber-300/[0.08] to-transparent p-6">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-amber-200/80">Founding partners only</p>
+              <p className="mt-2 text-lg font-semibold text-white">{b.t}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{b.d}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 rounded-3xl bg-gradient-to-b from-electric-400/50 via-white/10 to-white/5 p-px">
           <div className="grid gap-px overflow-hidden rounded-[23px] bg-white/[0.06] lg:grid-cols-[1.15fr_1fr]">
             <div className="bg-navy-900 p-7 sm:p-10">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-electric-300">The no-risk offer</p>
-              <h3 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Try Your Custom System Free for 30 Days</h3>
+              <h3 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">How the Founding Offer Works</h3>
               <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                 {auditIncludes.map((a) => (
                   <li key={a} className="flex items-start gap-2.5 text-[15px] text-slate-300">
@@ -82,15 +92,6 @@ export function Founding100({ enrolled }: { enrolled: number | null }) {
                 ))}
               </ul>
 
-              <h4 className="mt-10 text-sm font-semibold uppercase tracking-wider text-slate-400">Founding partner benefits</h4>
-              <ul className="mt-4 divide-y divide-white/[0.06] border-y border-white/[0.06]">
-                {benefits.map((b) => (
-                  <li key={b.t} className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-6">
-                    <span className="shrink-0 font-medium text-white sm:w-72">{b.t}</span>
-                    <span className="text-sm text-slate-400">{b.d}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div className="flex flex-col bg-navy-850 p-7 sm:p-10">
@@ -115,7 +116,7 @@ export function Founding100({ enrolled }: { enrolled: number | null }) {
 
               <div className="mt-auto pt-8">
                 <CtaLink href="/apply?offer=free-month" location="founding_100" className="w-full">
-                  Start My Free Month <ArrowRight size={17} aria-hidden />
+                  Claim My Founding Spot <ArrowRight size={17} aria-hidden />
                 </CtaLink>
                 <p className="mt-3 text-center text-xs text-slate-500">Takes about 3 minutes. Every application is reviewed personally.</p>
               </div>

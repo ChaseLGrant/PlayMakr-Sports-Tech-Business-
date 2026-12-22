@@ -10,7 +10,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            Custom fixes that plug the leaks in the systems you already use, for facilities and complexes, club and travel teams, college athletics and high school athletics.
+            <span className="font-semibold text-slate-200">Transform and scale your sports business.</span> Custom fixes that plug the leaks in the systems you already use, for facilities and complexes, club and travel teams, college athletics and high school athletics.
           </p>
           <a href={`mailto:${brand.contactEmail}`} className="mt-4 inline-block text-sm text-slate-300 hover:text-white">
             {brand.contactEmail}
@@ -33,10 +33,11 @@ export function Footer() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Explore</p>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link className="hover:text-white" href="/#solutions">Solutions</Link></li>
-            <li><Link className="hover:text-white" href="/#calculator">Revenue Calculator</Link></li>
+            <li><Link className="hover:text-white" href="/#choose">Choose Your Business</Link></li>
+            <li><Link className="hover:text-white" href="/#calculator">Cost of Waiting Calculator</Link></li>
+            <li><Link className="hover:text-white" href="/#how-it-works">How It Works</Link></li>
             <li><Link className="hover:text-white" href="/#founding-100">The Founding 100</Link></li>
-            <li><Link className="hover:text-white" href="/apply">Apply for an Audit</Link></li>
+            <li><Link className="hover:text-white" href="/apply">Claim Your Free Report</Link></li>
           </ul>
         </div>
         <div>

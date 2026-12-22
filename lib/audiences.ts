@@ -15,6 +15,10 @@ export type Audience = {
   bonus: string;
   metaDescription: string;
   core?: boolean; // one of the four core audiences that lead nav, hero, tiles and footer
+  short?: string; // short label for the top nav
+  tagline?: string; // one line for the homepage picker tile
+  highlights?: string[]; // 3 short examples for the homepage picker tile
+  builds?: { title: string; body: string }[]; // "What we build for you": specific systems we build
 };
 
 export const audiences: Audience[] = [
@@ -22,6 +26,17 @@ export const audiences: Audience[] = [
     slug: "facilities",
     nav: "Facilities & Complexes",
     core: true,
+    short: "Facilities",
+    tagline: "Courts, fields, cages and training space booked, billed and full.",
+    highlights: ["Online booking with automatic payments", "Membership billing with failed-payment recovery", "Reminders that cut no-shows"],
+    builds: [
+      { title: "Online court, cage and field booking with automatic payments", body: "Customers see open times, book and pay from their phone at any hour. No phone tag and no chasing deposits." },
+      { title: "Membership and package billing with failed-payment recovery", body: "Memberships and lesson packs bill on schedule. Declined cards are retried and followed up automatically." },
+      { title: "Lesson and rental scheduling with reminders", body: "Automatic text and email reminders before every session, with a one-tap reschedule link, to cut no-shows." },
+      { title: "Open-slot auto-offers", body: "When a booking cancels or an hour sits empty, it is offered to your waitlist and past renters automatically." },
+      { title: "Lead capture with instant follow-up", body: "Every inquiry from your website, social pages and forms gets a text and email reply within minutes and lands in one list." },
+      { title: "Owner revenue dashboard", body: "Bookings, memberships, utilization and revenue by space, day and hour on one screen." },
+    ],
     orgType: "single_facility",
     eyebrow: "For facilities & sports complexes",
     hook: "Your Empty Courts and Fields",
@@ -48,6 +63,17 @@ export const audiences: Audience[] = [
     slug: "clubs",
     nav: "Club & Travel Teams",
     core: true,
+    short: "Club & Travel",
+    tagline: "Tryouts, dues, travel and parents, handled without the director doing it all.",
+    highlights: ["Tryout registration and team placement", "Payment plans with automatic dues reminders", "One-tap schedule updates to parents"],
+    builds: [
+      { title: "Tryout registration and team placement", body: "Online tryout sign-up, check-in and evaluations, then team offers and roster spots sent to families in a few clicks." },
+      { title: "Installment payment plans with automatic dues reminders", body: "Families pick a plan, cards are charged on schedule, and late balances get reminders and follow-up without you chasing." },
+      { title: "Tournament and travel schedules with one-tap parent updates", body: "Every team's events, hotels and changes in one place, pushed to parents by text and email in one tap." },
+      { title: "Uniform, gear and fee orders", body: "Sizes, orders and payments collected online for every player, ready to send to your vendor." },
+      { title: "Roster and coach communication hub", body: "Rosters, contacts and messages for every team and coach in one place, instead of a dozen group chats." },
+      { title: "Sponsor tracking", body: "Sponsor packages, payments, logo deliverables and renewal dates tracked, with reminders before each one is due." },
+    ],
     orgType: "youth_club",
     eyebrow: "For club & travel teams",
     hook: "Win the Tryout Families",
@@ -74,6 +100,17 @@ export const audiences: Audience[] = [
     slug: "universities",
     nav: "College Athletics",
     core: true,
+    short: "College",
+    tagline: "New revenue for your department without adding staff.",
+    highlights: ["Camp and clinic registration and payments", "Donor, alumni and NIL-collective giving pages", "Recruit inquiry intake and follow-up"],
+    builds: [
+      { title: "Camp and clinic registration and payments", body: "Branded sign-up and checkout for every coach's camps and clinics, with early-bird offers and returning-camper reminders, so camps become a steady revenue line for programs." },
+      { title: "Recruit inquiry intake and follow-up", body: "Prospect questionnaires feed one list by sport and position, with automatic replies and staff reminders so no recruit goes unanswered." },
+      { title: "Alumni, donor and NIL-collective outreach with giving pages", body: "Giving pages for each team or cause, plus targeted follow-up to alumni and donors at the right moments." },
+      { title: "Team travel and schedule logistics", body: "Itineraries, rooming lists, meal money and schedule changes organized per trip and shared with staff and athletes." },
+      { title: "Ticket and event sales", body: "Ticketing, season packages and event sales connected to fan follow-up, so one-time buyers come back." },
+      { title: "Department revenue dashboard", body: "Camp, ticket and giving revenue in one view for leadership, by sport and by season." },
+    ],
     orgType: "university",
     eyebrow: "For college athletics",
     hook: "New Revenue for Your Athletic Department,",
@@ -100,6 +137,17 @@ export const audiences: Audience[] = [
     slug: "high-school",
     nav: "High School Athletics",
     core: true,
+    short: "High School",
+    tagline: "Less paperwork for the AD office, more money for your programs.",
+    highlights: ["Clearance and physicals tracking with reminders", "Fees and booster payments in one place", "Schedule changes pushed to parents"],
+    builds: [
+      { title: "Clearance, physicals and waiver tracking with automatic reminders", body: "See who is cleared on every team at a glance. Families get automatic reminders until each form is in." },
+      { title: "Participation fees and booster payments in one place", body: "One link per sport for fees, booster dues and donations, with balances tracked and reminders sent automatically." },
+      { title: "Ticketing and concessions reconciliation", body: "Gate, online ticket and concession sales tallied per event, so the numbers match the deposit." },
+      { title: "Game, bus and facility schedule changes pushed to parents", body: "Change it once and parents, athletes and coaches get the update by text and email." },
+      { title: "Booster club fundraising pages", body: "Online fundraising pages for teams and booster campaigns, with progress tracked and donors thanked automatically." },
+      { title: "Coach admin automation", body: "Rosters, eligibility lists, team forms and parent emails prepared automatically, so coaches get hours back." },
+    ],
     orgType: "high-school",
     eyebrow: "For high school athletic directors & programs",
     hook: "Less Paperwork for Your AD Office,",

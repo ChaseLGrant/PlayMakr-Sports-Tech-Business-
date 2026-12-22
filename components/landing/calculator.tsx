@@ -111,7 +111,7 @@ export function RevenueCalculator() {
       completed.current = true;
       track("calculator_complete", { fields_changed: touched.current.size, via: "cta" });
     }
-    track("cta_click", { location: "calculator", label: "Get My Free Technology Audit" });
+    track("cta_click", { location: "calculator", label: "Claim My Free Report" });
     router.push("/apply?ref=calculator");
   }
 
@@ -138,9 +138,9 @@ export function RevenueCalculator() {
     <Section id="calculator" tone="dark" labelledBy="calc-title" className="border-y border-white/[0.05]">
       <SectionHeading
         id="calc-title"
-        eyebrow="Revenue leakage calculator"
-        title="See How Much Your Current Systems Could Be Costing You."
-        lede="Adjust the numbers to match your organization. Every formula is shown, and nothing is counted twice."
+        eyebrow="The cost of waiting"
+        title="What Is Your Current Setup Costing You Every Month?"
+        lede="Plug in your numbers. Every formula is shown, nothing is counted twice, and you will see what each month of waiting costs."
       />
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-start">
@@ -249,11 +249,30 @@ export function RevenueCalculator() {
               </details>
             </div>
 
+            <div className="border-t border-amber-300/20 bg-amber-300/[0.06] p-6 sm:p-8" aria-live="polite">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-200">The cost of waiting</p>
+              <div className="mt-3 grid grid-cols-2 gap-4">
+                <div>
+                  <p className="text-[1.75rem] font-semibold leading-none tracking-tight text-white tabular-nums sm:text-4xl">
+                    <AnimatedNumber value={results.totalOpportunity / 12} format={(n) => formatCurrency(n)} />
+                  </p>
+                  <p className="mt-1.5 text-xs text-slate-400">left on the table every month you wait</p>
+                </div>
+                <div>
+                  <p className="text-[1.75rem] font-semibold leading-none tracking-tight text-white tabular-nums sm:text-4xl">
+                    <AnimatedNumber value={results.hoursFreedPerYear / 12} format={(n) => formatNumber(Math.round(n))} />
+                  </p>
+                  <p className="mt-1.5 text-xs text-slate-400">staff hours a month spent on work a system could do</p>
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-slate-500">Your annual total ÷ 12 and hours freed ÷ 12, from the numbers you entered. Illustrative, not a guarantee.</p>
+            </div>
+
             <div className="border-t border-white/[0.07] bg-navy-950/60 p-6 sm:p-8">
-              <p className="text-lg font-semibold text-white">Want to Know What These Numbers Look Like for Your Organization?</p>
+              <p className="text-lg font-semibold text-white">Stop the Leak. Start With a Free Report.</p>
               <p className="mt-1.5 text-sm text-slate-400">Your calculator inputs can be attached to your application so we start from your numbers.</p>
               <button type="button" onClick={goToAudit} className={buttonClass("primary", "lg", "mt-5 w-full")}>
-                Get My Free Technology Audit <ArrowRight size={17} aria-hidden />
+                Claim My Free Report <ArrowRight size={17} aria-hidden />
               </button>
             </div>
           </div>

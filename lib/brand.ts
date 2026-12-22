@@ -5,9 +5,10 @@
 export const brand = {
   name: "PlayMakr",
   legalName: "PlayMakr Technologies (placeholder legal entity)",
-  tagline: "We Build Your Custom System. Try It Free for 30 Days.",
+  tagline: "Transform and Scale Your Sports Business.",
+  headline: "Transform and Scale Your Sports Business",
   description:
-    "PlayMakr builds custom revenue and automation systems for sports organizations: facilities and complexes, club and travel teams, college athletics and high school athletics, plus leagues, camps, clinics and tournaments.",
+    "Transform and scale your sports business. PlayMakr builds custom systems that plug the leaks in the tools you already use, not another platform to replace them, for facilities, club and travel teams, college athletics and high school athletics. Free report, first month free, no contract.",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
   programName: "The Founding 100",
   foundingCap: 100,

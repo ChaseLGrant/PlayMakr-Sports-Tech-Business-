@@ -9,9 +9,9 @@ import { CtaLink } from "@/components/ui/tracked-link";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/#solutions", label: "What We Do" },
-  { href: "/#calculator", label: "Calculator" },
-  { href: "/#founding-100", label: "Free Audit" },
+  { href: "/#founding-100", label: "Founding 100" },
+  { href: "/#calculator", label: "Cost of Waiting" },
+  { href: "/#how-it-works", label: "How It Works" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -45,41 +45,36 @@ export function Header() {
       </a>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
-        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-          <div className="group relative">
-            <Link href="/#who-we-serve" className="inline-flex items-center gap-1 text-sm text-slate-400 transition-colors hover:text-white group-focus-within:text-white group-hover:text-white">
-              Who We Serve <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180" />
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          {coreAudiences.map((a) => (
+            <Link key={a.slug} href={`/for/${a.slug}`} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white">
+              {a.short ?? a.nav}
             </Link>
-            <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+          ))}
+          <div className="group relative">
+            <button type="button" className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white group-focus-within:text-white group-hover:text-white">
+              More <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180" />
+            </button>
+            <div className="invisible absolute right-0 top-full z-50 w-64 pt-3 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
               <ul className="rounded-2xl border border-white/10 bg-navy-900/95 p-2 shadow-2xl backdrop-blur-xl">
-                {coreAudiences.map((a) => (
-                  <li key={a.slug}>
-                    <Link href={`/for/${a.slug}`} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-white/[0.06]">
-                      {a.nav}
-                      <span className="block text-xs font-normal text-electric-300/80">{a.offerName}</span>
-                    </Link>
+                {nav.map((n) => (
+                  <li key={n.href}>
+                    <Link href={n.href} className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/[0.06]">{n.label}</Link>
                   </li>
                 ))}
                 <li className="mt-1 border-t border-white/[0.06] px-3 pb-1 pt-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Also serving</li>
-                <li className="flex flex-wrap gap-x-3 gap-y-1 px-3 pb-2">
-                  {secondaryAudiences.map((a) => (
-                    <Link key={a.slug} href={`/for/${a.slug}`} className="text-xs text-slate-400 hover:text-white">
-                      {a.nav}
-                    </Link>
-                  ))}
-                </li>
+                {secondaryAudiences.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/for/${a.slug}`} className="block rounded-lg px-3 py-1.5 text-[13px] text-slate-400 hover:bg-white/[0.06] hover:text-white">{a.nav}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="text-sm text-slate-400 transition-colors hover:text-white">
-              {n.label}
-            </Link>
-          ))}
         </nav>
         <div className="flex items-center gap-2">
-          <CtaLink href="/apply" location="header" size="md" className="hidden sm:inline-flex">
-            Start My Free Month
+          <CtaLink href="/apply?offer=free-month" location="header" size="md" className="hidden sm:inline-flex">
+            Claim My Free Report
           </CtaLink>
           <button
             type="button"
@@ -95,17 +90,17 @@ export function Header() {
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/[0.06] px-4 pb-6 pt-2 lg:hidden">
-          <p className="pt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-electric-300">Who we serve</p>
-          <ul className="mt-1 grid grid-cols-2 gap-x-4">
+          <p className="pt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-electric-300">Choose your business</p>
+          <ul className="mt-2 grid grid-cols-2 gap-2">
             {coreAudiences.map((a) => (
               <li key={a.slug}>
-                <Link href={`/for/${a.slug}`} onClick={() => setOpen(false)} className="block py-2.5 text-[14px] font-medium text-white">
+                <Link href={`/for/${a.slug}`} onClick={() => setOpen(false)} className="flex h-full min-h-14 items-center rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 text-[14px] font-semibold text-white active:bg-white/[0.08]">
                   {a.nav}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Also serving</p>
+          <p className="pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Also serving</p>
           <ul className="mt-1 grid grid-cols-2 gap-x-4">
             {secondaryAudiences.map((a) => (
               <li key={a.slug}>
@@ -128,8 +123,8 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <CtaLink href="/apply" location="mobile_nav" className="mt-5 w-full" onClick={() => setOpen(false)}>
-            Start My Free Month
+          <CtaLink href="/apply?offer=free-month" location="mobile_nav" className="mt-5 w-full" onClick={() => setOpen(false)}>
+            Claim My Free Report
           </CtaLink>
         </nav>
       )}

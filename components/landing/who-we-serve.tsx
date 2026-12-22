@@ -1,35 +1,14 @@
-import { Trophy, Tent, Target, GraduationCap, Building2, Medal, Dumbbell, Briefcase, School } from "lucide-react";
-import { Section, SectionHeading } from "@/components/ui/section";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
+import { ArrowRight, Building2, Medal, GraduationCap, School, Trophy, Tent, Target, Dumbbell, Briefcase, Check } from "lucide-react";
+import { Section, SectionHeading } from "@/components/ui/section";
+import { coreAudiences } from "@/lib/audiences";
 
-const core = [
-  {
-    icon: Building2,
-    href: "/for/facilities",
-    title: "Facilities & complexes",
-    body: "Book every court, field and cage hour, and offer open slots to waitlisted teams automatically.",
-  },
-  {
-    icon: Medal,
-    href: "/for/clubs",
-    title: "Club & travel teams",
-    body: "Win more tryout families, collect dues and travel fees on time, and keep players re-enrolling season after season.",
-  },
-  {
-    icon: GraduationCap,
-    href: "/for/universities",
-    title: "College athletics",
-    body: "Grow camp, ticketing, sponsorship and donor revenue with systems your staff actually has time to run.",
-  },
-  {
-    icon: School,
-    href: "/for/high-school",
-    title: "High school athletics",
-    body: "Cut clearance paperwork, collect fees and booster payments, and keep parents, schedules and gate sales in sync.",
-  },
-];
+const icons: Record<string, typeof Building2> = {
+  facilities: Building2,
+  clubs: Medal,
+  universities: GraduationCap,
+  "high-school": School,
+};
 
 const secondary = [
   { icon: Trophy, href: "/for/leagues", title: "Leagues & associations" },
@@ -39,36 +18,50 @@ const secondary = [
   { icon: Briefcase, href: "/apply", title: "Any sports business" },
 ];
 
+/** "Choose your business": the homepage picker. Keeps the old #who-we-serve, #solutions and #features anchors working. */
 export function WhoWeServe() {
   return (
-    <Section id="who-we-serve" tone="deep" labelledBy="who-title">
+    <Section id="choose" tone="deep" labelledBy="choose-title">
+      <span id="who-we-serve" className="absolute -top-16" aria-hidden />
+      <span id="solutions" className="absolute -top-16" aria-hidden />
+      <span id="features" className="absolute -top-16" aria-hidden />
       <SectionHeading
-        id="who-title"
-        eyebrow="Built only for sports"
-        title="If Your Business Runs on Athletes, We Build Systems That Grow It."
-        lede="PlayMakr works exclusively with sports organizations. Our core focus is facilities, club and travel teams, college athletics and high school athletics. We build custom fixes that plug the leaks in the systems you already use, not another platform to replace them."
+        id="choose-title"
+        eyebrow="Choose your business"
+        title="Built Only for Sports. Pick Yours."
+        lede="Every system is custom built around how you run and connected to the tools you already use. Here is a taste of what we build for each."
       />
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {core.map((a) => (
-          <Reveal
-            as="li"
-            key={a.title}
-            className="rounded-2xl border border-white/[0.08] bg-white/[0.02] transition-colors hover:border-electric-400/40 hover:bg-white/[0.04]"
-          >
-            <Link href={a.href} className="group flex h-full flex-col p-6">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-electric-500/10 text-electric-300">
-              <a.icon size={19} aria-hidden />
-            </span>
-            <h3 className="mt-5 text-base font-semibold text-white">{a.title}</h3>
-            <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-slate-400">{a.body}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-electric-300 group-hover:text-electric-200">
-              See your free offer <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
-            </span>
-            </Link>
-          </Reveal>
-        ))}
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {coreAudiences.map((a) => {
+          const Icon = icons[a.slug] ?? Building2;
+          return (
+            <li
+              key={a.slug}
+              className="rounded-3xl border border-white/[0.09] bg-gradient-to-b from-white/[0.05] to-white/[0.01] transition-all hover:-translate-y-0.5 hover:border-electric-400/50 hover:shadow-[0_24px_60px_-30px_rgb(47_124_246/0.6)]"
+            >
+              <Link href={`/for/${a.slug}`} className="group flex h-full flex-col p-6 sm:p-7">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-electric-500/15 text-electric-300 ring-1 ring-electric-400/25">
+                  <Icon size={22} aria-hidden />
+                </span>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-white">{a.nav}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-slate-400">{a.tagline}</p>
+                <p className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate-500">What we build</p>
+                <ul className="mt-2.5 flex-1 space-y-2">
+                  {(a.highlights ?? []).map((h) => (
+                    <li key={h} className="flex items-start gap-2 text-[14px] text-slate-200">
+                      <Check size={15} className="mt-0.5 shrink-0 text-electric-300" aria-hidden /> {h}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-300 group-hover:text-electric-200">
+                  See everything we build <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
-      <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.015] px-6 py-5 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.015] px-6 py-5 sm:flex-row sm:items-center">
         <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">Also serving</p>
         <ul className="flex flex-wrap gap-2">
           {secondary.map((a) => (

@@ -8,18 +8,18 @@ export function FinalCta() {
       <div aria-hidden className="absolute left-1/2 top-1/2 h-[420px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-600/20 blur-[120px]" />
       <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
         <h2 id="final-title" className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-5xl sm:leading-[1.08]">
-          Stop Working Around Your Software. Try a System Built for You, Free.
+          Every Month You Wait Costs You. The Founding 100 Won&apos;t Stay Open.
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-slate-400">
-          We build custom fixes for the holes in how you run, and you use them free for a full month. No contract, no
-          risk. Founding spots are limited.
+          Get your free report, we build your custom system, and you use it free for the first month. No contract.
+          Founding terms are capped at 100 organizations.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <CtaLink href="/apply?offer=free-month" location="final_cta">
-            Start My Free Month <ArrowRight size={17} aria-hidden />
+            Claim My Free Report <ArrowRight size={17} aria-hidden />
           </CtaLink>
           <CtaLink href="/#calculator" location="final_cta_secondary" variant="secondary">
-            See How Much You Could Be Losing
+            See What Waiting Costs You
           </CtaLink>
         </div>
       </div>

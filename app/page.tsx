@@ -3,10 +3,9 @@ import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { PageTracker } from "@/components/site/page-tracker";
 import { Hero } from "@/components/landing/hero";
-import { Problems } from "@/components/landing/problems";
-import { Features } from "@/components/landing/features";
 import { WhoWeServe } from "@/components/landing/who-we-serve";
-import { Solution } from "@/components/landing/solution";
+import { CtaBand } from "@/components/landing/cta-band";
+import { StickyMobileCta } from "@/components/site/sticky-cta";
 import { RevenueCalculator } from "@/components/landing/calculator";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Founding100 } from "@/components/landing/founding-100";
@@ -89,18 +88,20 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       <PageTracker variant={variant} />
       <main id="main">
         <Hero variant={variant} />
-        <Features />
         <WhoWeServe />
-        <Problems />
-        <Solution />
-        <RevenueCalculator />
-        <HowItWorks />
+        <CtaBand location="band_after_choose" line="Not sure where your leaks are? We will find them for you, free." />
         <Founding100 enrolled={enrolled} />
+        <RevenueCalculator />
+        <CtaBand location="band_after_calculator" />
+        <HowItWorks />
+        <CtaBand location="band_after_how" tone="light" line="Three minutes to apply. Your free report shows exactly what to fix first." />
         <Examples />
+        <CtaBand location="band_after_examples" line="Want a system like these built around how you run?" />
         <Faq />
         <FinalCta />
       </main>
       <Footer />
+      <StickyMobileCta location="home_mobile_bar" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

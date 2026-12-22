@@ -6,7 +6,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
 
-const title = `${brand.name} | Revenue Growth Technology for Sports Businesses`;
+const title = `${brand.name} | Transform and Scale Your Sports Business`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
