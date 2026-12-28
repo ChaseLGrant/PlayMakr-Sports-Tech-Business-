@@ -1,15 +1,18 @@
 /**
- * Placeholder branding. Change these values to rebrand the whole site.
+ * Public branding and contact information.
  * Anything secret or environment-specific lives in .env, not here.
  */
 export const brand = {
   name: "PlayMakr",
-  legalName: "PlayMakr Technologies (placeholder legal entity)",
+  legalName: "PlayMakr",
   tagline: "Transform and Scale Your Sports Business.",
   headline: "Transform and Scale Your Sports Business",
   description:
     "Transform and scale your sports business. PlayMakr builds custom systems that plug the leaks in the tools you already use, not another platform to replace them, for facilities, club and travel teams, college athletics and high school athletics. Free report, first month free, no contract.",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
+  contactEmail:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL && process.env.NEXT_PUBLIC_CONTACT_EMAIL !== "hello@example.com"
+      ? process.env.NEXT_PUBLIC_CONTACT_EMAIL
+      : "chase@getplaymakr.com",
   programName: "The Founding 100",
   foundingCap: 100,
 };
