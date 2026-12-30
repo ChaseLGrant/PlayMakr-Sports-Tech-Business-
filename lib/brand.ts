@@ -8,7 +8,7 @@ export const brand = {
   tagline: "Transform and Scale Your Sports Business.",
   headline: "Transform and Scale Your Sports Business",
   description:
-    "Transform and scale your sports business. PlayMakr builds custom systems that plug the leaks in the tools you already use, not another platform to replace them, for facilities, club and travel teams, college athletics and high school athletics. Free report, first month free, no contract.",
+    "PlayMakr designs and builds custom sports business systems for facilities, clubs, camps and athletic programs. Connect customer intake, bookings, registrations, payments and reporting. Request a sports system assessment. Founding offer terms apply.",
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL && process.env.NEXT_PUBLIC_CONTACT_EMAIL !== "hello@example.com"
       ? process.env.NEXT_PUBLIC_CONTACT_EMAIL

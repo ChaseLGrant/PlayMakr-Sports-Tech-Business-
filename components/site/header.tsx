@@ -9,6 +9,7 @@ import { CtaLink } from "@/components/ui/tracked-link";
 import { cn } from "@/lib/utils";
 
 const nav = [
+  { href: "/partners", label: "Partner with us" },
   { href: "/#founding-100", label: "Founding 100" },
   { href: "/#calculator", label: "Cost of Waiting" },
   { href: "/#how-it-works", label: "How It Works" },
@@ -51,6 +52,7 @@ export function Header() {
               {a.short ?? a.nav}
             </Link>
           ))}
+          <Link href="/partners" className="label link-draw py-1 text-ash-200 transition-colors hover:text-bone">Partners</Link>
           <div className="group relative">
             <button type="button" className="label inline-flex items-center gap-1 py-1 text-ash-400 transition-colors hover:text-bone group-focus-within:text-bone group-hover:text-bone">
               More <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180" />

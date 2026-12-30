@@ -1,15 +1,15 @@
 import { cookies } from "next/headers";
-import { Header } from "@/components/site/header";
+import { EnterpriseHeader } from "@/components/site/enterprise-header";
 import { Footer } from "@/components/site/footer";
 import { PageTracker } from "@/components/site/page-tracker";
+import { EnterpriseDelivery } from "@/components/landing/enterprise-delivery";
+import { SportsOutcomes } from "@/components/landing/sports-outcomes";
+import { SportsPartnerFeature } from "@/components/landing/sports-partner-feature";
 import { Hero } from "@/components/landing/hero";
 import { WhoWeServe } from "@/components/landing/who-we-serve";
-import { CtaBand } from "@/components/landing/cta-band";
 import { StickyMobileCta } from "@/components/site/sticky-cta";
 import { RevenueCalculator } from "@/components/landing/calculator";
-import { HowItWorks } from "@/components/landing/how-it-works";
 import { Founding100 } from "@/components/landing/founding-100";
-import { Examples } from "@/components/landing/examples";
 import { Faq, faqs } from "@/components/landing/faq";
 import { FinalCta } from "@/components/landing/final-cta";
 import { audiences } from "@/lib/audiences";
@@ -84,19 +84,18 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   return (
     <>
-      <Header />
+      <EnterpriseHeader />
       <PageTracker variant={variant} />
       <main id="main">
         <Hero variant={variant} />
+        <span id="examples" aria-hidden />
+        <SportsOutcomes />
+        <span id="how-it-works" aria-hidden />
+        <EnterpriseDelivery />
         <WhoWeServe />
-        <CtaBand location="band_after_choose" line="Not sure where your leaks are? We will find them for you, free." />
         <Founding100 enrolled={enrolled} />
         <RevenueCalculator />
-        <CtaBand location="band_after_calculator" />
-        <HowItWorks />
-        <CtaBand location="band_after_how" tone="light" line="Three minutes to apply. Your free report shows exactly what to fix first." />
-        <Examples />
-        <CtaBand location="band_after_examples" line="Want a system like these built around how you run?" />
+        <SportsPartnerFeature />
         <Faq />
         <FinalCta />
       </main>

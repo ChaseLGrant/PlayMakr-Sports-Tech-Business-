@@ -13,7 +13,7 @@ const archivo = Archivo({
 });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
 
-const title = `${brand.name} | Transform and Scale Your Sports Business`;
+const title = `${brand.name} | Sports Business Automation & Growth Systems`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

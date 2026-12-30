@@ -25,7 +25,7 @@ export function WhoWeServe() {
         tone="light"
         n="01"
         eyebrow="Choose your business"
-        title="Built Only for Sports. Pick Yours."
+        title="For the business behind the game."
         lede="Every system is custom built around how you run and connected to the tools you already use. Here is a taste of what we build for each."
       />
       <ul className="mt-14 grid gap-x-8 gap-y-16 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-7">
