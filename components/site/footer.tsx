@@ -43,6 +43,7 @@ export function Footer() {
               <li><Link className={link} href="/#how-it-works">How It Works</Link></li>
               <li><Link className={link} href="/#founding-100">The Founding 100</Link></li>
               <li><Link className={link} href="/apply">Claim Your Free Report</Link></li>
+              <li><Link className={link} href="/partners">Sports Partnerships</Link></li>
             </ul>
           </div>
           <div className="md:col-span-2">
