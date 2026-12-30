@@ -87,6 +87,8 @@ export function scoreLead(input: ScoreInput): LeadScore {
   if (FREE_MAIL.test(input.email)) flags.push("Personal email address.");
   if (rolePoints < 15) flags.push("Confirm decision-maker involvement.");
 
+  if (input.organizationType === "agency_partner") flags.push("Partner inquiry: manually qualify customer base, sales experience and partnership fit; audit score is not a partner qualification.");
+
   const score = Math.min(100, breakdown.reduce((s, b) => s + b.points, 0));
   const tier: ScoreTier = score >= 70 ? "high" : score >= 45 ? "medium" : "low";
   return { score, tier, breakdown, flags };

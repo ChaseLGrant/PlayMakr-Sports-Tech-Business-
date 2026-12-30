@@ -6,7 +6,7 @@ import { CtaLink } from "@/components/ui/tracked-link";
 import { cn } from "@/lib/utils";
 
 /** Mobile-only bottom bar that appears once the visitor scrolls past the hero. */
-export function StickyMobileCta({ href = "/apply?offer=free-month", location }: { href?: string; location: string }) {
+export function StickyMobileCta({ href = "/apply?offer=free-month", location, label = "Claim My Free Report" }: { href?: string; location: string; label?: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 520);
@@ -24,7 +24,7 @@ export function StickyMobileCta({ href = "/apply?offer=free-month", location }: 
         )}
       >
         <CtaLink href={href} location={location} size="md" className="h-12 w-full">
-          Claim My Free Report <ArrowRight size={16} aria-hidden />
+          {label} <ArrowRight size={16} aria-hidden />
         </CtaLink>
       </div>
     </>

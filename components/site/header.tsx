@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { coreAudiences, secondaryAudiences } from "@/lib/audiences";
@@ -9,13 +10,17 @@ import { CtaLink } from "@/components/ui/tracked-link";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/#founding-100", label: "Founding 100" },
+  { href: "/sports#founding-100", label: "Sports Founding 100" },
   { href: "/#calculator", label: "Cost of Waiting" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#faq", label: "FAQ" },
 ];
 
 export function Header() {
+  const pathname = usePathname();
+  const sports = pathname === "/sports" || pathname.startsWith("/for/");
+  const partner = pathname === "/partners";
+  const cta = partner ? { href: "/apply?type=agency_partner&offer=partner", label: "Become a partner" } : sports ? { href: "/apply?offer=founding-100", label: "Claim my free report" } : { href: "/apply?offer=business-audit", label: "Get a free audit" };
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -46,10 +51,8 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[4.5rem] sm:px-8">
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {coreAudiences.map((a) => (
-            <Link key={a.slug} href={`/for/${a.slug}`} className="label link-draw py-1 text-ash-200 transition-colors hover:text-bone">
-              {a.short ?? a.nav}
-            </Link>
+          {[{ href: "/#solutions", label: "Solutions" }, { href: "/#choose", label: "Industries" }, { href: "/sports", label: "Sports" }, { href: "/partners", label: "Partners" }].map((n) => (
+            <Link key={n.href} href={n.href} className="label link-draw py-1 text-ash-200 transition-colors hover:text-bone">{n.label}</Link>
           ))}
           <div className="group relative">
             <button type="button" className="label inline-flex items-center gap-1 py-1 text-ash-400 transition-colors hover:text-bone group-focus-within:text-bone group-hover:text-bone">
@@ -62,8 +65,8 @@ export function Header() {
                     <Link href={n.href} className="block px-3 py-2 text-sm text-bone hover:bg-bone hover:text-ink">{n.label}</Link>
                   </li>
                 ))}
-                <li className="label mt-1 border-t border-bone/10 px-3 pb-1 pt-3 text-ash-400">Also serving</li>
-                {secondaryAudiences.map((a) => (
+                <li className="label mt-1 border-t border-bone/10 px-3 pb-1 pt-3 text-ash-400">Sports industries</li>
+                {[...coreAudiences, ...secondaryAudiences].map((a) => (
                   <li key={a.slug}>
                     <Link href={`/for/${a.slug}`} className="block px-3 py-1.5 text-[13px] text-ash-300 hover:bg-bone hover:text-ink">{a.nav}</Link>
                   </li>
@@ -73,8 +76,8 @@ export function Header() {
           </div>
         </nav>
         <div className="flex items-center gap-2">
-          <CtaLink href="/apply?offer=free-month" location="header" size="md" className="hidden h-10 px-4 text-[11.5px] sm:inline-flex">
-            Claim My Free Report
+          <CtaLink href={cta.href} location="header" size="md" className="hidden h-10 px-4 text-[11.5px] sm:inline-flex">
+            {cta.label}
           </CtaLink>
           <button
             type="button"
@@ -90,7 +93,10 @@ export function Header() {
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-bone/10 bg-ink px-5 pb-8 pt-3 lg:hidden">
-          <p className="label pt-3 text-ash-300">Choose your business</p>
+          <ul className="grid grid-cols-2 gap-2 pt-3">
+            {[{ href: "/#solutions", label: "Solutions" }, { href: "/#choose", label: "Industries" }, { href: "/sports", label: "Sports" }, { href: "/partners", label: "Become a partner" }].map((n) => <li key={n.href}><Link href={n.href} onClick={() => setOpen(false)} className="block rounded border border-bone/15 p-3 text-sm font-semibold">{n.label}</Link></li>)}
+          </ul>
+          <p className="label pt-6 text-ash-300">Sports audiences</p>
           <ul className="mt-3 grid grid-cols-2 gap-px border border-bone/15 bg-bone/15">
             {coreAudiences.map((a) => (
               <li key={a.slug}>
@@ -123,8 +129,8 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <CtaLink href="/apply?offer=free-month" location="mobile_nav" className="mt-6 w-full" onClick={() => setOpen(false)}>
-            Claim My Free Report
+          <CtaLink href={cta.href} location="mobile_nav" className="mt-6 w-full" onClick={() => setOpen(false)}>
+            {cta.label}
           </CtaLink>
         </nav>
       )}

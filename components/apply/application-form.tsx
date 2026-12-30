@@ -69,9 +69,9 @@ const stepMeta: Record<StepKey, { title: string; sub: string; fields: (keyof Val
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
-export function ApplicationForm() {
+export function ApplicationForm({ partner = false }: { partner?: boolean }) {
   const router = useRouter();
-  const [values, setValues] = useState<Values>(empty);
+  const [values, setValues] = useState<Values>(() => partner ? { ...empty, organizationType: "agency_partner" } : empty);
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
@@ -86,11 +86,11 @@ export function ApplicationForm() {
   // Prefill organization type from audience landing pages (/apply?type=camp_clinic)
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get("type");
-    if (t && organizationTypes.some((o) => o.value === t)) {
+    if (!partner && t && t !== "agency_partner" && organizationTypes.some((o) => o.value === t)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time prefill from URL after mount
       setValues((v) => (v.organizationType ? v : { ...v, organizationType: t }));
     }
-  }, []);
+  }, [partner]);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -153,7 +153,7 @@ export function ApplicationForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
-          calculator: includeCalc ? calc : null,
+          calculator: !partner && includeCalc ? calc : null,
           attribution: getAttribution(),
           heroVariant: getVariant(),
           sessionId: getSessionId(),
@@ -179,7 +179,7 @@ export function ApplicationForm() {
       } catch {
         /* ignore */
       }
-      router.push("/apply/confirmed");
+      router.push(partner ? "/apply/confirmed?offer=partner" : "/apply/confirmed");
     } catch {
       setServerError("Network error. Check your connection and try again.");
       setSubmitting(false);
@@ -222,8 +222,8 @@ export function ApplicationForm() {
           {key === "organization" && (
             <>
               <TextField name="organizationName" label="Organization name" value={values.organizationName} error={errors.organizationName} onChange={(v) => set("organizationName", v)} autoComplete="organization" required />
-              <TextField name="website" label="Website" optional placeholder="yourclub.com" value={values.website} error={errors.website} onChange={(v) => set("website", v)} autoComplete="url" inputMode="url" />
-              <SelectField name="organizationType" label="Type of sports organization" value={values.organizationType} error={errors.organizationType} onChange={(v) => set("organizationType", v)} options={organizationTypes} />
+              <TextField name="website" label="Website" optional placeholder="yourbusiness.com" value={values.website} error={errors.website} onChange={(v) => set("website", v)} autoComplete="url" inputMode="url" />
+              <SelectField name="organizationType" label={partner ? "Partnership type" : "Type of organization"} value={values.organizationType} error={errors.organizationType} onChange={(v) => set("organizationType", v)} options={partner ? organizationTypes.filter((o) => o.value === "agency_partner") : organizationTypes.filter((o) => o.value !== "agency_partner")} />
               <ChoiceGroup name="locations" label="Number of locations" value={values.locations} error={errors.locations} onChange={(v) => set("locations", v)} options={locationOptions} cols={4} />
             </>
           )}
@@ -232,14 +232,14 @@ export function ApplicationForm() {
             <>
               <ChoiceGroup name="annualRevenue" label="Annual revenue" value={values.annualRevenue} error={errors.annualRevenue} onChange={(v) => set("annualRevenue", v)} options={revenueOptions} cols={3} />
               <ChoiceGroup name="employees" label="Number of employees" hint="Full-time, part-time and regular contractors" value={values.employees} error={errors.employees} onChange={(v) => set("employees", v)} options={employeeOptions} cols={5} />
-              <ChoiceGroup name="customers" label="Approximate number of customers or athletes" value={values.customers} error={errors.customers} onChange={(v) => set("customers", v)} options={customerOptions} cols={4} />
+              <ChoiceGroup name="customers" label={partner ? "Approximate number of customers you currently serve" : "Approximate number of customers or athletes"} value={values.customers} error={errors.customers} onChange={(v) => set("customers", v)} options={customerOptions} cols={4} />
             </>
           )}
 
           {key === "challenges" && (
             <>
-              <TextArea name="biggestProblem" label="Biggest operational problem" placeholder="e.g. Registration and parent communication take our staff hours every week, and inquiries slip through the cracks." value={values.biggestProblem} error={errors.biggestProblem} onChange={(v) => set("biggestProblem", v)} />
-              <TextArea name="currentSoftware" label="Current software platforms" optional rows={3} placeholder="Registration, scheduling, payments, CRM, email, spreadsheets…" value={values.currentSoftware} error={errors.currentSoftware} onChange={(v) => set("currentSoftware", v)} />
+              <TextArea name="biggestProblem" label={partner ? "Partnership goals and customer industries" : "Biggest operational problem"} placeholder={partner ? "Which businesses do you serve, what services do you sell, and where would a client benefit from automation? Please do not include client names or confidential data." : "e.g. We miss calls during busy hours, follow-ups are manual and scheduling takes staff time."} value={values.biggestProblem} error={errors.biggestProblem} onChange={(v) => set("biggestProblem", v)} />
+              <TextArea name="currentSoftware" label={partner ? "Existing services and tools" : "Current software platforms"} optional rows={3} placeholder={partner ? "Your current offering, typical sales process and tools…" : "Scheduling, payments, CRM, email, spreadsheets…"} value={values.currentSoftware} error={errors.currentSoftware} onChange={(v) => set("currentSoftware", v)} />
               <SelectField name="desiredOutcome" label="Primary desired outcome" value={values.desiredOutcome} error={errors.desiredOutcome} onChange={(v) => set("desiredOutcome", v)} options={outcomeOptions} />
               <ChoiceGroup name="monthlyTechSpend" label="Estimated monthly technology spending" value={values.monthlyTechSpend} error={errors.monthlyTechSpend} onChange={(v) => set("monthlyTechSpend", v)} options={techSpendOptions} cols={3} />
             </>
@@ -254,7 +254,7 @@ export function ApplicationForm() {
                 <TextField name="phone" type="tel" label="Phone number" optional value={values.phone} error={errors.phone} onChange={(v) => set("phone", v)} autoComplete="tel" inputMode="tel" />
               </div>
 
-              {calc && calcTotal !== null && (
+              {!partner && calc && calcTotal !== null && (
                 <label className="flex cursor-pointer items-start gap-3 rounded-[3px] border border-electric-400/25 bg-electric-500/[0.07] p-4">
                   <input type="checkbox" checked={includeCalc} onChange={(e) => setIncludeCalc(e.target.checked)} className="mt-0.5 h-4 w-4 accent-electric-500" />
                   <span className="text-sm">
@@ -276,7 +276,7 @@ export function ApplicationForm() {
                   error={errors.consentContact}
                   onChange={(v) => set("consentContact", v)}
                 >
-                  I agree that PlayMakr may contact me about this application and my audit, and I have read the{" "}
+                  I agree that PlayMakr may contact me about this {partner ? "partner application" : "application and my audit"}, and I have read the{" "}
                   <Link href="/privacy" target="_blank" className="text-electric-300 underline underline-offset-2 hover:text-electric-200">
                     Privacy Policy
                   </Link>
@@ -326,7 +326,7 @@ export function ApplicationForm() {
               <Loader2 size={17} className="animate-spin" aria-hidden /> Submitting…
             </>
           ) : isLast ? (
-            <>Submit Application <ArrowRight size={17} aria-hidden /></>
+            <>{partner ? "Submit partner inquiry" : "Submit Application"} <ArrowRight size={17} aria-hidden /></>
           ) : (
             <>Continue <ArrowRight size={17} aria-hidden /></>
           )}

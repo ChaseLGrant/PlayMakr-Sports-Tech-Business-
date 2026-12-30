@@ -12,7 +12,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ConfirmedPage() {
+export default async function ConfirmedPage({ searchParams }: PageProps<"/apply/confirmed">) {
+  const partner = (await searchParams).offer === "partner";
+  // The existing audit calendar is not assumed to be a partner calendar.
+  const partnerCalendar = process.env.NEXT_PUBLIC_PARTNER_CALENDAR_URL || "";
+  const bookingUrl = partner ? partnerCalendar : calendarUrl;
   return (
     <>
       <Header />
@@ -23,7 +27,7 @@ export default function ConfirmedPage() {
             Your application has been received.
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-lg text-ash-300">
-            Thank you for applying to {brand.programName}. Our team personally reviews every application.
+            {partner ? "Thank you for your interest in partnering with PlayMakr." : "Thank you for requesting a PlayMakr audit."} Our team personally reviews every application.
           </p>
 
           <div className="mt-12 border border-bone/15 p-6 text-left sm:p-8">
@@ -32,13 +36,13 @@ export default function ConfirmedPage() {
               <li><span className="label mr-3 text-ash-400">01</span>We review your organization and goals.</li>
               <li>
                 <span className="label mr-3 text-ash-400">02</span>
-                {calendarUrl ? "Pick a time for your audit call below, or we'll reach out to schedule." : "We contact you to schedule your audit call."}
+                {bookingUrl ? (partner ? "Pick a time for the partner conversation below, or we’ll reach out to schedule." : "Pick a time for your audit call below, or we’ll reach out to schedule.") : partner ? "We contact you to discuss your partnership inquiry." : "We contact you to schedule your audit call."}
               </li>
-              <li><span className="label mr-3 text-ash-400">03</span>You receive prioritized recommendations, with no obligation.</li>
+              <li><span className="label mr-3 text-ash-400">03</span>{partner ? "If there is a fit, we agree on a scoped client demonstration and discuss terms." : "You receive prioritized recommendations, with no obligation."}</li>
             </ol>
-            {calendarUrl ? (
+            {bookingUrl ? (
               <div className="mt-7 flex flex-col items-start gap-3 border-t border-bone/15 pt-7 sm:flex-row sm:items-center">
-                <CalendarCta url={calendarUrl} />
+                <CalendarCta url={bookingUrl} label={partner ? "Schedule a partner conversation" : undefined} />
                 <p className="text-sm text-ash-400">Opens our scheduling page in a new tab.</p>
               </div>
             ) : null}
