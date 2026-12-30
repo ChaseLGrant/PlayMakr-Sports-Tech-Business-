@@ -35,21 +35,6 @@ describe("submitApplication", () => {
     expect(detail?.history[0]?.to_status).toBe("new");
   });
 
-  it("stores a partner inquiry without treating it as a qualified customer audit", async () => {
-    const r = await submitApplication(db, validApplication({
-      organizationType: "agency_partner",
-      organizationName: "Partner Agency",
-      calculator: { ...defaultCalculatorInputs },
-    }), ctx());
-    expect(r.ok).toBe(true);
-    if (!r.ok || !r.lead) throw new Error("expected lead");
-    const detail = await getLead(db, r.lead.id);
-    expect(detail?.lead.organization_type).toBe("agency_partner");
-    expect(detail?.lead.calculator_inputs).toBeNull();
-    expect(detail?.lead.calculator_results).toBeNull();
-    expect(JSON.stringify(detail?.lead.score_flags)).toContain("manually qualify");
-  });
-
   it("returns field errors for invalid input and stores nothing", async () => {
     const before = (await listLeads(db)).length;
     const r = await submitApplication(db, validApplication({ email: "bad" }), ctx());

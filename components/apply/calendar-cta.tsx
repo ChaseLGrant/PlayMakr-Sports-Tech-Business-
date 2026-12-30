@@ -4,7 +4,7 @@ import { CalendarDays } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { buttonClass } from "@/components/ui/button";
 
-export function CalendarCta({ url, label = "Schedule Your Audit Call" }: { url: string; label?: string }) {
+export function CalendarCta({ url }: { url: string }) {
   return (
     <a
       href={url}
@@ -13,7 +13,7 @@ export function CalendarCta({ url, label = "Schedule Your Audit Call" }: { url: 
       onClick={() => track("calendar_click")}
       className={buttonClass("primary", "lg")}
     >
-      <CalendarDays size={18} aria-hidden /> {label}
+      <CalendarDays size={18} aria-hidden /> Schedule Your Audit Call
     </a>
   );
 }
