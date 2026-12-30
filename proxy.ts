@@ -18,7 +18,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (pathname === "/sports" && process.env.HERO_SPLIT_TEST === "true" && !request.cookies.get(HERO_COOKIE)) {
+  if (pathname === "/" && process.env.HERO_SPLIT_TEST === "true" && !request.cookies.get(HERO_COOKIE)) {
     const variant = Math.random() < 0.5 ? "A" : "B";
     // Make the assignment visible to this very render, then persist it.
     request.cookies.set(HERO_COOKIE, variant);
@@ -31,5 +31,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/sports", "/admin/:path*"],
+  matcher: ["/", "/admin/:path*"],
 };

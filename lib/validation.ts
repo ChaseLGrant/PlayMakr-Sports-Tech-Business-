@@ -12,7 +12,7 @@ import {
 } from "./options";
 
 /** Bump when consent wording changes so each lead records what they agreed to. */
-export const CONSENT_VERSION = "2026-12-v2";
+export const CONSENT_VERSION = "2026-10-v1";
 
 const trimmed = (min: number, max: number, msg: string) =>
   z.string().trim().min(min, msg).max(max, `Please keep this under ${max} characters.`);
@@ -41,7 +41,7 @@ const websiteSchema = z
         return false;
       }
     },
-    { message: "Enter a valid website, like yourbusiness.com." },
+    { message: "Enter a valid website, like yourclub.com." },
   )
   .transform((v) => (v && !/^https?:\/\//i.test(v) ? `https://${v}` : v));
 
@@ -77,7 +77,7 @@ export const stepSchemas = {
     email: z.string().trim().toLowerCase().max(200).email("Enter a valid work email."),
     phone: phoneSchema,
     jobTitle: trimmed(2, 120, "Enter your job title."),
-    consentContact: z.literal(true, { message: "Please agree so we can contact you about your application." }),
+    consentContact: z.literal(true, { message: "Please agree so we can contact you about your audit." }),
     consentMarketing: z.boolean().default(false),
   }),
 } as const;

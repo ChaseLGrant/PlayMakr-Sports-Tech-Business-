@@ -230,7 +230,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ slug:
                 </li>
               ))}
               <li className="border-b border-ink/15">
-                <Link href="/sports#choose" className="group flex items-center justify-between gap-3 py-4 pr-4 text-[16px] text-ash-600 hover:text-ink">
+                <Link href="/#choose" className="group flex items-center justify-between gap-3 py-4 pr-4 text-[16px] text-ash-600 hover:text-ink">
                   <span className="link-draw">All business types</span> <ArrowUpRight size={15} aria-hidden />
                 </Link>
               </li>

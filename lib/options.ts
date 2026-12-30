@@ -17,11 +17,6 @@ export const organizationTypes = opts([
   { value: "league", label: "League or association" },
   { value: "camp_clinic", label: "Camp or clinic" },
   { value: "other", label: "Other sports business" },
-  { value: "home_services", label: "Home services or contracting" },
-  { value: "local_services", label: "Local service business" },
-  { value: "professional_services", label: "Professional services" },
-  { value: "service_business", label: "Other business" },
-  { value: "agency_partner", label: "Agency, consultant or sales partner" },
 ] as const);
 
 export const locationOptions = opts([

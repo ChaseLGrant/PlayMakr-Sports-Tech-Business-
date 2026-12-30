@@ -56,10 +56,6 @@ const esc = (s: string) =>
 
 export async function notifyNewLead(lead: LeadSummary): Promise<void> {
   const adminUrl = `${siteUrl}/admin/leads/${lead.id}`;
-  const partner = lead.organizationType === "agency_partner";
-  const inquiry = partner ? "partner inquiry" : "audit application";
-  const bookingUrl = partner ? (process.env.NEXT_PUBLIC_PARTNER_CALENDAR_URL || "") : calendarUrl;
-  const call = partner ? "partner conversation" : "audit call";
   const lines = [
     `${lead.organizationName} (${labelFor(organizationTypes, lead.organizationType)})`,
     `Revenue: ${labelFor(revenueOptions, lead.annualRevenue)}`,
@@ -75,7 +71,7 @@ export async function notifyNewLead(lead: LeadSummary): Promise<void> {
     tasks.push(
       sendEmail({
         to: ownerEmail,
-        subject: partner ? `New PlayMakr partner inquiry: ${lead.organizationName}` : `New audit application: ${lead.organizationName} (score ${lead.score})`,
+        subject: `New audit application: ${lead.organizationName} (score ${lead.score})`,
         replyTo: lead.email,
         text: `${lines.join("\n")}\nEmail: ${lead.email}\n\nReview: ${adminUrl}`,
         html: `<p>${lines.map(esc).join("<br>")}<br>Email: ${esc(lead.email)}</p><p><a href="${adminUrl}">Open in admin</a></p>`,
@@ -91,7 +87,7 @@ export async function notifyNewLead(lead: LeadSummary): Promise<void> {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          text: `New ${inquiry} — ${lead.organizationName}${partner ? " · manual qualification required" : ` · score ${lead.score} (${lead.tier})`}\n${adminUrl}`,
+          text: `New audit application — ${lead.organizationName} · score ${lead.score} (${lead.tier})\n${adminUrl}`,
         }),
       }).then((r) => {
         if (!r.ok) throw new Error(`Slack webhook responded ${r.status}`);
@@ -101,20 +97,19 @@ export async function notifyNewLead(lead: LeadSummary): Promise<void> {
 
   if (emailConfigured()) {
     const first = lead.contactName.split(" ")[0] || lead.contactName;
-    const schedule = bookingUrl
-      ? `You can pick a time for your ${call} here: ${bookingUrl}`
-      : `We'll reach out to coordinate your ${call}.`;
-    const thanks = partner ? `Thanks for submitting a PlayMakr partner inquiry for ${lead.organizationName}.` : `Thanks for applying for a free PlayMakr automation audit for ${lead.organizationName}.`;
+    const schedule = calendarUrl
+      ? `If you'd like to skip the back-and-forth, you can pick a time for your audit call here: ${calendarUrl}`
+      : "We'll reach out within two business days to schedule your audit call.";
     tasks.push(
       sendEmail({
         to: lead.email,
-        subject: `We received your PlayMakr ${inquiry}`,
+        subject: `We received your ${brand.programName} audit application`,
         replyTo: brand.contactEmail,
-        text: `Hi ${first},\n\n${thanks} Our team reviews every application personally.\n\n${schedule}\n\n— The ${brand.name} team`,
-        html: `<p>Hi ${esc(first)},</p><p>${esc(thanks)} Our team reviews every application personally.</p><p>${
-          bookingUrl
-            ? `You can <a href="${esc(bookingUrl)}">pick a time for your ${call}</a>.`
-            : esc(schedule)
+        text: `Hi ${first},\n\nThanks for applying for a free Sports Technology & Revenue Audit for ${lead.organizationName}. Our team reviews every application personally.\n\n${schedule}\n\n— The ${brand.name} team`,
+        html: `<p>Hi ${esc(first)},</p><p>Thanks for applying for a free Sports Technology &amp; Revenue Audit for ${esc(lead.organizationName)}. Our team reviews every application personally.</p><p>${
+          calendarUrl
+            ? `If you'd like to skip the back-and-forth, you can <a href="${esc(calendarUrl)}">pick a time for your audit call</a>.`
+            : "We'll reach out within two business days to schedule your audit call."
         }</p><p>— The ${esc(brand.name)} team</p>`,
       }),
     );

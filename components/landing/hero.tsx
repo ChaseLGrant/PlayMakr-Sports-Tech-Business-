@@ -68,7 +68,7 @@ export function Hero({ variant }: { variant: "A" | "B" }) {
               <CtaLink href="/apply?offer=free-month" location={`hero_${variant}_primary`} size="lg">
                 Claim My Free Report <ArrowRight size={16} aria-hidden />
               </CtaLink>
-              <CtaLink href="/sports#choose" location={`hero_${variant}_secondary`} variant="secondary" size="lg">
+              <CtaLink href="/#choose" location={`hero_${variant}_secondary`} variant="secondary" size="lg">
                 Choose Your Business <ArrowDown size={15} aria-hidden />
               </CtaLink>
             </div>

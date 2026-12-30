@@ -42,10 +42,8 @@ export async function submitApplication(db: Db, body: unknown, ctx: SubmitContex
   }
 
   // Recompute calculator results server-side; never trust client numbers.
-  const isPartner = data.organizationType === "agency_partner";
-  const calculator = isPartner ? null : data.calculator;
-  const calcResults = calculator ? calculateOpportunity(calculator) : null;
-  const score = scoreLead({ ...data, hasCalculator: Boolean(calculator) });
+  const calcResults = data.calculator ? calculateOpportunity(data.calculator) : null;
+  const score = scoreLead({ ...data, hasCalculator: Boolean(data.calculator) });
 
   const { rows } = await db.query<{ id: string }>(
     `insert into leads (
@@ -66,7 +64,7 @@ export async function submitApplication(db: Db, body: unknown, ctx: SubmitContex
       data.contactName, data.email, data.phone ?? null, data.jobTitle,
       data.consentContact, data.consentMarketing, CONSENT_VERSION,
       score.score, score.tier, JSON.stringify(score.breakdown), JSON.stringify(score.flags),
-      calculator ? JSON.stringify(calculator) : null,
+      data.calculator ? JSON.stringify(data.calculator) : null,
       calcResults ? JSON.stringify(calcResults) : null,
       data.attribution ? JSON.stringify(data.attribution) : null,
       data.heroVariant ?? null,
@@ -84,9 +82,9 @@ export async function submitApplication(db: Db, body: unknown, ctx: SubmitContex
     sessionId: data.sessionId,
     variant: data.heroVariant,
     path: "/apply",
-    props: { tier: score.tier, source: data.attribution?.utm_source ?? null, inquiry_type: isPartner ? "partner" : "audit" },
+    props: { tier: score.tier, source: data.attribution?.utm_source ?? null },
   });
-  if (score.tier === "high" && !isPartner) {
+  if (score.tier === "high") {
     await recordEvent(db, { name: "qualified_application", sessionId: data.sessionId, variant: data.heroVariant });
   }
 

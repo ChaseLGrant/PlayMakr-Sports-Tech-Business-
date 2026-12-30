@@ -15,14 +15,14 @@ export function Footer() {
           <div className="md:col-span-5">
             <Logo />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ash-300">
-              <span className="font-semibold text-bone">Make your business work better.</span> Custom AI automation and systems for business owners, sports organizations and their trusted partners.
+              <span className="font-semibold text-bone">Transform and scale your sports business.</span> Custom fixes that plug the leaks in the systems you already use, for facilities and complexes, club and travel teams, college athletics and high school athletics.
             </p>
             <a href={`mailto:${brand.contactEmail}`} className={`mt-6 inline-block text-sm ${link}`}>
               {brand.contactEmail}
             </a>
           </div>
           <div className="md:col-span-3">
-            <p className={col}>Sports industries</p>
+            <p className={col}>Who we serve</p>
             <ul className="mt-5 space-y-3 text-sm">
               {coreAudiences.map((a) => (
                 <li key={a.slug}><Link className={link} href={`/for/${a.slug}`}>{a.nav}</Link></li>
@@ -41,9 +41,8 @@ export function Footer() {
               <li><Link className={link} href="/#choose">Choose Your Business</Link></li>
               <li><Link className={link} href="/#calculator">Cost of Waiting Calculator</Link></li>
               <li><Link className={link} href="/#how-it-works">How It Works</Link></li>
-              <li><Link className={link} href="/sports#founding-100">Sports Founding 100</Link></li>
-              <li><Link className={link} href="/partners">Partner with us</Link></li>
-              <li><Link className={link} href="/apply">Get a Free Audit</Link></li>
+              <li><Link className={link} href="/#founding-100">The Founding 100</Link></li>
+              <li><Link className={link} href="/apply">Claim Your Free Report</Link></li>
             </ul>
           </div>
           <div className="md:col-span-2">

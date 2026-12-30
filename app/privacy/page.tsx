@@ -9,7 +9,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" updated="October 2026">
       <p>
         This policy explains how {brand.legalName} (“{brand.name}”, “we”) collects and uses information when you visit
-        our website or submit an audit or partnership inquiry.
+        our website or apply for an audit.
       </p>
       <h2>Information we collect</h2>
       <ul>
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       </ul>
       <h2>How we use it</h2>
       <ul>
-        <li>To review your application, contact you about your audit or partnership inquiry and prepare relevant recommendations.</li>
+        <li>To review your application, contact you about your audit and prepare recommendations.</li>
         <li>To send marketing emails, but only if you opted in. You can unsubscribe at any time.</li>
         <li>To understand which pages and campaigns are useful, and to improve the website.</li>
         <li>To protect the website from spam and abuse.</li>
