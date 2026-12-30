@@ -5,10 +5,10 @@
 export const brand = {
   name: "PlayMakr",
   legalName: "PlayMakr",
-  tagline: "Transform and Scale Your Sports Business.",
-  headline: "Transform and Scale Your Sports Business",
+  tagline: "AI systems that grow your business.",
+  headline: "AI Automation & Growth Systems",
   description:
-    "Transform and scale your sports business. PlayMakr builds custom systems that plug the leaks in the tools you already use, not another platform to replace them, for facilities, club and travel teams, college athletics and high school athletics. Free report, first month free, no contract.",
+    "PlayMakr builds custom AI and automation systems for businesses. Capture leads, automate follow-up, book work, reduce manual tasks and connect your existing tools. Free preliminary audit; implementation scoped in writing.",
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL && process.env.NEXT_PUBLIC_CONTACT_EMAIL !== "hello@example.com"
       ? process.env.NEXT_PUBLIC_CONTACT_EMAIL

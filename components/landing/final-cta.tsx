@@ -30,7 +30,7 @@ export function FinalCta() {
             <CtaLink href="/apply?offer=free-month" location="final_cta" size="lg">
               Claim My Free Report <ArrowRight size={16} aria-hidden />
             </CtaLink>
-            <CtaLink href="/#calculator" location="final_cta_secondary" variant="secondary" size="lg" className="bg-ink/40">
+            <CtaLink href="/sports#calculator" location="final_cta_secondary" variant="secondary" size="lg" className="bg-ink/40">
               See What Waiting Costs You
             </CtaLink>
           </div>

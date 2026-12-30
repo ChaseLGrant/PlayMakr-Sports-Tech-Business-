@@ -13,7 +13,7 @@ const archivo = Archivo({
 });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
 
-const title = `${brand.name} | Transform and Scale Your Sports Business`;
+const title = `${brand.name} | AI Automation & Growth Systems`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -21,6 +21,12 @@ export const metadata: Metadata = {
   description: brand.description,
   applicationName: brand.name,
   keywords: [
+    "AI automation for small businesses",
+    "AI receptionist",
+    "lead follow-up automation",
+    "appointment booking automation",
+    "custom business automation",
+    "AI automation partners",
     "sports technology",
     "sports facility software",
     "youth sports operations",
